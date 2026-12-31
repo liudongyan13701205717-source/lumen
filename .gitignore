@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# 模型与索引数据（本地构建，不进仓库）
+data/
+*.gguf
+*.npy
+*.onnx
+.cache/
+fastembed_cache/
+
+# 评测产物
+lumen/eval/results_*.json
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log

@@ -1,0 +1,666 @@
+{
+  "version": "v0",
+  "created": "2026-12-31",
+  "description": "Lumen 评测集 v0（P0 用，50 条）。分 5 类各 10 条：技术意图、学术、实体/定义、时事、Agent 真实查询。",
+  "fields": {
+    "id": "唯一编号",
+    "query": "原始查询（一段话）",
+    "category": "tech | academic | entity | news | agent",
+    "lang": "zh | en | mixed",
+    "ideal_top5": "理想 top-5 URL 列表（至少 2 条；人工标注）",
+    "ideal_answer": "理想答案要点（可选）",
+    "summary_ok": "是否摘要可答（true/false，可选）"
+  },
+  "queries": [
+    {
+      "id": "T01",
+      "query": "我在 Python 里用 asyncio 等一个任务，超时之后想把底层的协程安全地取消掉，应该用哪个 API？",
+      "category": "tech",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://docs.python.org/3/library/asyncio-task.html",
+        "https://docs.python.org/3/library/asyncio-task.html#asyncio.wait_for",
+        "https://docs.python.org/3/library/asyncio-task.html#asyncio.timeout"
+      ],
+      "ideal_answer": "asyncio.wait_for(aw, timeout) 或 asyncio.timeout() 上下文管理器；超时后取消内部 task 并抛 TimeoutError",
+      "summary_ok": false
+    },
+    {
+      "id": "T02",
+      "query": "how do I make a Rust async task stop running after a deadline",
+      "category": "tech",
+      "lang": "en",
+      "ideal_top5": [
+        "https://docs.rs/tokio/latest/tokio/time/fn.timeout.html",
+        "https://docs.rs/tokio/latest/tokio/macro.select.html",
+        "https://tokio.rs/tokio/tutorial/select"
+      ],
+      "ideal_answer": "tokio::time::timeout(Duration, future) 返回 Result，超时返回 Elapsed；或用 tokio::select! 与 sleep 竞争",
+      "summary_ok": false
+    },
+    {
+      "id": "T03",
+      "query": "为什么我的 Docker 容器里的 Node 进程收不到 SIGTERM 信号，优雅退出不生效",
+      "category": "tech",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://docs.docker.com/engine/reference/run/#foreground",
+        "https://docs.docker.com/engine/reference/builder/#stopsignal",
+        "https://github.com/nodejs/docker-node/blob/main/docs/BestPractices.md"
+      ],
+      "ideal_answer": "容器里 PID 1 不转发信号；用 docker run --init 或 tini，或在 Node 里显式 process.on('SIGTERM')",
+      "summary_ok": false
+    },
+    {
+      "id": "T04",
+      "query": "sqlite wal mode checkpoint 怎么配置才能避免 wal 文件无限增长",
+      "category": "tech",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://www.sqlite.org/wal.html",
+        "https://www.sqlite.org/wal.html#checkpointing",
+        "https://www.sqlite.org/pragma.html#pragma_wal_autocheckpoint"
+      ],
+      "ideal_answer": "PRAGMA wal_autocheckpoint 设置阈值（默认 1000 页）；定期 PASSIVE/TRUNCATE checkpoint；或用 journal_size_limit",
+      "summary_ok": false
+    },
+    {
+      "id": "T05",
+      "query": "react useEffect cleanup function 什么时候执行，组件卸载时怎么取消 fetch 请求",
+      "category": "tech",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://react.dev/reference/react/useEffect",
+        "https://react.dev/learn/synchronizing-with-effects",
+        "https://react.dev/reference/react/useEffect#cleanup"
+      ],
+      "ideal_answer": "useEffect 返回的 cleanup 在组件卸载或依赖变化前执行；用 AbortController 取消 fetch",
+      "summary_ok": false
+    },
+    {
+      "id": "T06",
+      "query": "kubernetes pod 一直 CrashLoopBackOff 怎么排查是哪个容器启动失败",
+      "category": "tech",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/",
+        "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+        "https://kubernetes.io/docs/tasks/debug/debug-application/"
+      ],
+      "ideal_answer": "kubectl describe pod 看容器状态和 Events；kubectl logs --previous；检查 livenessProbe/启动命令",
+      "summary_ok": false
+    },
+    {
+      "id": "T07",
+      "query": "git 怎么把一个文件从历史提交里彻底删除，包括之前的版本",
+      "category": "tech",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://git-scm.com/book/en/v2/Git-Internals-Maintaining-and-Data-Recovery",
+        "https://github.com/newren/git-filter-repo",
+        "https://git-scm.com/docs/git-filter-branch"
+      ],
+      "ideal_answer": "git filter-repo --path <file> --invert-paths；或 git filter-branch --index-filter 'git rm --cached --ignore-unmatch <file>'",
+      "summary_ok": false
+    },
+    {
+      "id": "T08",
+      "query": "how does HTTP 412 Precondition Failed differ from 409 Conflict in a REST API",
+      "category": "tech",
+      "lang": "en",
+      "ideal_top5": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/412",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/409",
+        "https://www.rfc-editor.org/rfc/rfc9110#section-15.5.13"
+      ],
+      "ideal_answer": "412：If-Match/If-None-Match 条件不满足（ETag 版本冲突）；409：资源状态冲突，请求与当前状态矛盾",
+      "summary_ok": true
+    },
+    {
+      "id": "T09",
+      "query": "postgres 为什么我的查询没走索引，EXPLAIN 显示 Seq Scan",
+      "category": "tech",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://www.postgresql.org/docs/current/using-explain.html",
+        "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+        "https://www.postgresql.org/docs/current/planner-statistics.html"
+      ],
+      "ideal_answer": "统计信息过期（ANALYZE）；选择度太低；类型不匹配导致隐式转换；表太小；函数索引/表达式未匹配",
+      "summary_ok": false
+    },
+    {
+      "id": "T10",
+      "query": "docker compose 怎么让多个服务共享同一个网络并互相用服务名访问",
+      "category": "tech",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://docs.docker.com/compose/networking/",
+        "https://docs.docker.com/compose/compose-file/05-services/#networks",
+        "https://docs.docker.com/network/"
+      ],
+      "ideal_answer": "compose 默认创建默认网络；服务名即 DNS 名；自定义网络用 networks: 字段",
+      "summary_ok": true
+    },
+    {
+      "id": "A01",
+      "query": "评估 RAG 检索质量的基准数据集有哪些",
+      "category": "academic",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://arxiv.org/abs/2104.08663",
+        "https://github.com/beir-cellar/beir",
+        "https://arxiv.org/abs/2308.11332"
+      ],
+      "ideal_answer": "BEIR（18 个异构数据集）、MTEB、KILT、FRAMES、CRAG、SimpleQA 等",
+      "summary_ok": true
+    },
+    {
+      "id": "A02",
+      "query": "what is the difference between dense retrieval and sparse retrieval",
+      "category": "academic",
+      "lang": "en",
+      "ideal_top5": [
+        "https://arxiv.org/abs/2111.00396",
+        "https://arxiv.org/abs/2004.12832",
+        "https://arxiv.org/abs/2107.05720"
+      ],
+      "ideal_answer": "Dense：双塔编码到向量空间，语义匹配；Sparse：BM25/SPLADE 词项权重，可解释、倒排友好",
+      "summary_ok": true
+    },
+    {
+      "id": "A03",
+      "query": "HyDE 假设文档嵌入 论文 检索增强",
+      "category": "academic",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://arxiv.org/abs/2212.10496",
+        "https://arxiv.org/abs/2303.07678",
+        "https://arxiv.org/abs/2305.14283"
+      ],
+      "ideal_answer": "HyDE (Gao et al., ACL 2023)：先让 LLM 生成假设答案，再用它做向量检索",
+      "summary_ok": true
+    },
+    {
+      "id": "A04",
+      "query": "ColBERT late interaction 的 MaxSim 是怎么算的",
+      "category": "academic",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://arxiv.org/abs/2004.12832",
+        "https://arxiv.org/abs/2112.01488",
+        "https://github.com/stanford-futuredata/ColBERT"
+      ],
+      "ideal_answer": "查询和文档各编码成 token 级向量；MaxSim = Σ_{q∈Q} max_{d∈D} q·d",
+      "summary_ok": true
+    },
+    {
+      "id": "A05",
+      "query": "Reciprocal Rank Fusion 论文 公式 为什么 k 取 60",
+      "category": "academic",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://dl.acm.org/doi/10.1145/1571941.1572114",
+        "https://arxiv.org/abs/2107.05720",
+        "https://arxiv.org/abs/2304.09542"
+      ],
+      "ideal_answer": "Cormack et al. SIGIR 2009：score(d)=Σ 1/(k+rank_i(d))，k=60 为经验值",
+      "summary_ok": true
+    },
+    {
+      "id": "A06",
+      "query": "SimpleQA benchmark factual accuracy long form answers",
+      "category": "academic",
+      "lang": "en",
+      "ideal_top5": [
+        "https://arxiv.org/abs/2411.04368",
+        "https://github.com/openai/simple-evals",
+        "https://openai.com/index/introducing-simpleqa/"
+      ],
+      "ideal_answer": "OpenAI 2024：短事实型问题，三分类（correct/incorrect/not attempted），固定 LLM 换搜索后端对比",
+      "summary_ok": true
+    },
+    {
+      "id": "A07",
+      "query": "bge-reranker-v2-m3 参数 多语言 cross-encoder 延迟",
+      "category": "academic",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+        "https://github.com/FlagOpen/FlagEmbedding",
+        "https://arxiv.org/abs/2309.07597"
+      ],
+      "ideal_answer": "568M 参数，XLM-RoBERTa-Large 骨干，多语言；官方未给延迟数字",
+      "summary_ok": true
+    },
+    {
+      "id": "A08",
+      "query": "SPLADE sparse representation 稀疏检索 论文",
+      "category": "academic",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://arxiv.org/abs/2107.05720",
+        "https://arxiv.org/abs/2205.09707",
+        "https://github.com/naver/splade"
+      ],
+      "ideal_answer": "Formal et al. SIGIR 2022：MLM 预测被 mask 词项，得到查询→扩展词项权重",
+      "summary_ok": true
+    },
+    {
+      "id": "A09",
+      "query": "why does BM25 outperform dense retrieval on out-of-domain zero-shot",
+      "category": "academic",
+      "lang": "en",
+      "ideal_top5": [
+        "https://arxiv.org/abs/2104.08663",
+        "https://arxiv.org/abs/2112.01488",
+        "https://arxiv.org/abs/2103.04831"
+      ],
+      "ideal_answer": "BEIR 论文：dense 在域外零样本常输给 BM25，因为词项匹配对术语/实体更鲁棒",
+      "summary_ok": true
+    },
+    {
+      "id": "A10",
+      "query": "Qwen3-Embedding-0.6B MTEB 分数 维度 指令感知",
+      "category": "academic",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+        "https://arxiv.org/abs/2506.05176",
+        "https://github.com/QwenLM/Qwen3-Embedding"
+      ],
+      "ideal_answer": "1024 维，MTEB Eng v2 70.70，CMTEB 66.33，MRL 可降维，instruction-aware",
+      "summary_ok": true
+    },
+    {
+      "id": "E01",
+      "query": "什么是 SPLADE 稀疏检索",
+      "category": "entity",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://arxiv.org/abs/2107.05720",
+        "https://en.wikipedia.org/wiki/SPLADE",
+        "https://github.com/naver/splade"
+      ],
+      "ideal_answer": "SPLADE 是稀疏词项扩展模型，用 MLM 预测被 mask 词项，得到查询→扩展词项权重，支持倒排索引",
+      "summary_ok": true
+    },
+    {
+      "id": "E02",
+      "query": "Common Crawl 是什么 最新版本 2026",
+      "category": "entity",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://commoncrawl.org/",
+        "https://index.commoncrawl.org/",
+        "https://commoncrawl.org/latest-crawl"
+      ],
+      "ideal_answer": "非营利组织，自 2008 起爬取公开网页，PB 级数据；最新 CC-MAIN-2026-51",
+      "summary_ok": true
+    },
+    {
+      "id": "E03",
+      "query": "OpenAlex 学术 API 免费吗 怎么申请 key",
+      "category": "entity",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://docs.openalex.org/",
+        "https://openalex.org/",
+        "https://api.openalex.org/"
+      ],
+      "ideal_answer": "CC0 免费；无 key 与同 IP 共享 $0.10/天；免费 key 独享 $1/天，可 POST /api-keys 代申请",
+      "summary_ok": true
+    },
+    {
+      "id": "E04",
+      "query": "Stack Exchange API 无 key 配额是多少",
+      "category": "entity",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://api.stackexchange.com/docs",
+        "https://api.stackexchange.com/2.3/info",
+        "https://stackapps.com/questions/1270/"
+      ],
+      "ideal_answer": "无 key 300/天（quota_max），有 key 10000/天；匿名最大翻页 25",
+      "summary_ok": true
+    },
+    {
+      "id": "E05",
+      "query": "what is Brave Search API free tier limit",
+      "category": "entity",
+      "lang": "en",
+      "ideal_top5": [
+        "https://api.search.brave.com/",
+        "https://brave.com/search/api/",
+        "https://api-dashboard.search.brave.com/app/documentation"
+      ],
+      "ideal_answer": "Brave Search API 有免费档（2000 次/月），付费档更高；需注册 key",
+      "summary_ok": true
+    },
+    {
+      "id": "E06",
+      "query": "GitHub REST API 搜索代码需要什么权限 PAT",
+      "category": "entity",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://docs.github.com/en/rest/search/search",
+        "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token",
+        "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api"
+      ],
+      "ideal_answer": "搜索 API 无 key 10 次/分钟；有 PAT 大幅提额；核心 API 60/h（无 key）5000/h（PAT）",
+      "summary_ok": true
+    },
+    {
+      "id": "E07",
+      "query": "npm registry search API 返回字段 downloads dependents",
+      "category": "entity",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://registry.npmjs.org/-/v1/search?text=httpx",
+        "https://docs.npmjs.com/about-the-public-npm-registry",
+        "https://github.com/npm/registry/blob/master/docs/REGISTRY-API.md"
+      ],
+      "ideal_answer": "GET /-/v1/search?text=... 返回 objects[].package{name,version,description}, downloads, dependents, score",
+      "summary_ok": true
+    },
+    {
+      "id": "E08",
+      "query": "Hacker News Algolia API 怎么按时间排序搜索",
+      "category": "entity",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://hn.algolia.com/api",
+        "https://hn.algolia.com/api/v1/search_by_date?query=asyncio",
+        "https://github.com/algolia/hn-search"
+      ],
+      "ideal_answer": "GET /api/v1/search_by_date?query=...&hitsPerPage=N；/search 按相关性，/search_by_date 按时间",
+      "summary_ok": true
+    },
+    {
+      "id": "E09",
+      "query": "arXiv API max_results 限制 30000 是真是假",
+      "category": "entity",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://info.arxiv.org/help/api/user-manual.html",
+        "http://export.arxiv.org/api/query",
+        "https://arxiv.org/help/api"
+      ],
+      "ideal_answer": "官方文档：单次 max_results ≤ 30000，超出返回 400；建议每 3 秒 1 次",
+      "summary_ok": true
+    },
+    {
+      "id": "E10",
+      "query": "PubMed E-utilities 无 key 限速 每秒几次",
+      "category": "entity",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK25497/",
+        "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+        "https://www.ncbi.nlm.nih.gov/pmc/tools/developers/"
+      ],
+      "ideal_answer": "无 key 3 req/s（x-ratelimit-limit: 3），有 key 10 req/s",
+      "summary_ok": true
+    },
+    {
+      "id": "N01",
+      "query": "2026 年 12 月 Common Crawl 最新版本是哪一版",
+      "category": "news",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://index.commoncrawl.org/collinfo.json",
+        "https://commoncrawl.org/latest-crawl",
+        "https://commoncrawl.org/"
+      ],
+      "ideal_answer": "CC-MAIN-2026-51，抓取窗口 2026-12-01～12-14",
+      "summary_ok": true
+    },
+    {
+      "id": "N02",
+      "query": "Nebius 收购 Tavily 什么时候",
+      "category": "news",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://www.tavily.com/",
+        "https://docs.tavily.com/",
+        "https://news.google.com/"
+      ],
+      "ideal_answer": "Nebius 宣布收购 Tavily（2025）；Tavily 成为 Nebius 产品线",
+      "summary_ok": true
+    },
+    {
+      "id": "N03",
+      "query": "Whoogle 停止维护 2026 公告",
+      "category": "news",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://github.com/benbusby/whoogle-search",
+        "https://github.com/benbusby/whoogle-search/issues",
+        "https://github.com/benbusby/whoogle-search/releases"
+      ],
+      "ideal_answer": "Whoogle 2026-07-24 宣布停止维护并 archived；Google 封掉无 JS 查询路径",
+      "summary_ok": true
+    },
+    {
+      "id": "N04",
+      "query": "Jina AI 被 Elastic 收购 2025 年 10 月",
+      "category": "news",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://jina.ai/",
+        "https://www.elastic.co/",
+        "https://github.com/jina-ai"
+      ],
+      "ideal_answer": "2025 年 10 月 Elastic 完成收购 Jina AI",
+      "summary_ok": true
+    },
+    {
+      "id": "N05",
+      "query": "Exa 融资 2026 估值 D 轮",
+      "category": "news",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://exa.ai/",
+        "https://techcrunch.com/",
+        "https://www.crunchbase.com/organization/exa-labs"
+      ],
+      "ideal_answer": "Exa 2026 年 D 轮 5 亿美元，估值 70 亿美元（媒体报道）",
+      "summary_ok": true
+    },
+    {
+      "id": "N06",
+      "query": "GDELT DOC API 5 秒 1 次限速",
+      "category": "news",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://api.gdeltproject.org/api/v2/doc/doc",
+        "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+        "https://www.gdeltproject.org/"
+      ],
+      "ideal_answer": "GDELT DOC 2.0 官方 429 文案：每 5 秒 1 次；高频用 ngrams 数据集",
+      "summary_ok": true
+    },
+    {
+      "id": "N07",
+      "query": "Crawl4AI 0.9.7 release notes",
+      "category": "news",
+      "lang": "en",
+      "ideal_top5": [
+        "https://github.com/unclecode/crawl4ai/releases",
+        "https://crawl4ai.org/",
+        "https://docs.crawl4ai.com/"
+      ],
+      "ideal_answer": "Crawl4AI 0.9.7 版本发布说明（GitHub releases）",
+      "summary_ok": true
+    },
+    {
+      "id": "N08",
+      "query": "Firecrawl Alexandria 索引库 云版",
+      "category": "news",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://www.firecrawl.dev/",
+        "https://docs.firecrawl.dev/",
+        "https://github.com/firecrawl/firecrawl"
+      ],
+      "ideal_answer": "Alexandria 索引库仅云版，开源分支不含",
+      "summary_ok": true
+    },
+    {
+      "id": "N09",
+      "query": "Perplexica 改名 Vane 2026",
+      "category": "news",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://github.com/ItzCrazyKns/Vane",
+        "https://github.com/ItzCrazyKns/Perplexica",
+        "https://www.perplexica.com/"
+      ],
+      "ideal_answer": "Perplexica → ItzCrazyKns/Vane，重构为分类器 + 动作注册表",
+      "summary_ok": true
+    },
+    {
+      "id": "N10",
+      "query": "OpenSearch Software Foundation Linux Foundation 2024",
+      "category": "news",
+      "lang": "zh",
+      "ideal_top5": [
+        "https://opensearch.org/",
+        "https://www.linuxfoundation.org/",
+        "https://github.com/opensearch-project"
+      ],
+      "ideal_answer": "2024 年 9 月 OpenSearch Software Foundation 加入 Linux Foundation",
+      "summary_ok": true
+    },
+    {
+      "id": "G01",
+      "query": "opencode mcp config",
+      "category": "agent",
+      "lang": "en",
+      "ideal_top5": [
+        "https://opencode.ai/docs/mcp",
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/docs/"
+      ],
+      "ideal_answer": "opencode.jsonc 的 mcp.servers 字段配置 MCP server",
+      "summary_ok": true
+    },
+    {
+      "id": "G02",
+      "query": "python asyncio timeout handling",
+      "category": "agent",
+      "lang": "en",
+      "ideal_top5": [
+        "https://docs.python.org/3/library/asyncio-task.html",
+        "https://docs.python.org/3/library/asyncio-task.html#asyncio.wait_for",
+        "https://docs.python.org/3/library/asyncio-task.html#asyncio.timeout"
+      ],
+      "ideal_answer": "asyncio.wait_for / asyncio.timeout / asyncio.TaskGroup",
+      "summary_ok": false
+    },
+    {
+      "id": "G03",
+      "query": "sqlite wal checkpoint",
+      "category": "agent",
+      "lang": "en",
+      "ideal_top5": [
+        "https://www.sqlite.org/wal.html",
+        "https://www.sqlite.org/pragma.html#pragma_wal_checkpoint",
+        "https://www.sqlite.org/pragma.html#pragma_wal_autocheckpoint"
+      ],
+      "ideal_answer": "PRAGMA wal_checkpoint(TRUNCATE)；wal_autocheckpoint 阈值",
+      "summary_ok": true
+    },
+    {
+      "id": "G04",
+      "query": "modelcontextprotocol python sdk",
+      "category": "agent",
+      "lang": "en",
+      "ideal_top5": [
+        "https://github.com/modelcontextprotocol/python-sdk",
+        "https://modelcontextprotocol.io/",
+        "https://pypi.org/project/mcp/"
+      ],
+      "ideal_answer": "官方 python-sdk（FastMCP 改名），pip install mcp",
+      "summary_ok": true
+    },
+    {
+      "id": "G05",
+      "query": "github mcp server create issue",
+      "category": "agent",
+      "lang": "en",
+      "ideal_top5": [
+        "https://github.com/github/github-mcp-server",
+        "https://docs.github.com/en/rest/issues/issues",
+        "https://github.com/github/github-mcp-server/blob/main/README.md"
+      ],
+      "ideal_answer": "GitHub MCP server 的 issue 写操作；或 REST POST /repos/{owner}/{repo}/issues",
+      "summary_ok": true
+    },
+    {
+      "id": "G06",
+      "query": "exa mcp server remote url",
+      "category": "agent",
+      "lang": "en",
+      "ideal_top5": [
+        "https://mcp.exa.ai/mcp",
+        "https://exa.ai/docs/get-started/exa-mcp",
+        "https://github.com/exa-labs/exa-mcp-server"
+      ],
+      "ideal_answer": "https://mcp.exa.ai/mcp，免注册可用 web_search_exa/web_fetch_exa",
+      "summary_ok": true
+    },
+    {
+      "id": "G07",
+      "query": "tavily search api advanced chunks_per_source",
+      "category": "agent",
+      "lang": "en",
+      "ideal_top5": [
+        "https://docs.tavily.com/documentation/api-reference/endpoint/search",
+        "https://docs.tavily.com/",
+        "https://www.tavily.com/"
+      ],
+      "ideal_answer": "search_depth=advanced 时 chunks_per_source 1–3，每 chunk 约 800 字符",
+      "summary_ok": true
+    },
+    {
+      "id": "G08",
+      "query": "brave search api web search endpoint",
+      "category": "agent",
+      "lang": "en",
+      "ideal_top5": [
+        "https://api.search.brave.com/res/v1/web/search",
+        "https://api-dashboard.search.brave.com/app/documentation/web-search",
+        "https://api.search.brave.com/"
+      ],
+      "ideal_answer": "GET https://api.search.brave.com/res/v1/web/search?q=...，带 X-Subscription-Token",
+      "summary_ok": true
+    },
+    {
+      "id": "G09",
+      "query": "common crawl index api url output json",
+      "category": "agent",
+      "lang": "en",
+      "ideal_top5": [
+        "https://index.commoncrawl.org/CC-MAIN-2026-51-index?url=example.com&output=json",
+        "https://index.commoncrawl.org/",
+        "https://commoncrawl.org/blog/"
+      ],
+      "ideal_answer": "index.commoncrawl.org/<crawl>-index?url=<pattern>&output=json，每行一条 ndjson",
+      "summary_ok": true
+    },
+    {
+      "id": "G10",
+      "query": "firecrawl self host docker compose redis postgres",
+      "category": "agent",
+      "lang": "en",
+      "ideal_top5": [
+        "https://github.com/firecrawl/firecrawl",
+        "https://docs.firecrawl.dev/",
+        "https://www.firecrawl.dev/"
+      ],
+      "ideal_answer": "Docker Compose 起 Redis + PostgreSQL + 浏览器服务（playwright）",
+      "summary_ok": true
+    }
+  ]
+}
