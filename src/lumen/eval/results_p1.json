@@ -1,0 +1,2370 @@
+{
+  "summary": {
+    "n": 50,
+    "lumen": {
+      "ndcg10": 0.2697192858324333,
+      "mrr": 0.2683333333333333,
+      "recall10": 0.32,
+      "p50_ms": 5978
+    },
+    "bing": {
+      "ndcg10": 0.3361480812653281,
+      "mrr": 0.4118571428571428,
+      "recall10": 0.41333333333333333
+    }
+  },
+  "rows": [
+    {
+      "id": "T01",
+      "category": "tech",
+      "query": "我在 Python 里用 asyncio 等一个任务，超时之后想把底层的协程安全地取消掉，应该用哪个 API？",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 6976,
+      "lumen_total_ms": 6951,
+      "lumen_top3": [
+        "https://github.com/0N3R0/AIOBase",
+        "https://github.com/wangy8961/python3-concurrency-pics-01",
+        "https://github.com/VakinduPhilliam/Multiprocess_Coroutines"
+      ],
+      "bing_top3": [
+        "https://baike.baidu.com/item/%E6%88%91/85",
+        "https://baike.baidu.com/item/%E6%88%91/10637921",
+        "https://mc.163.com/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 655,
+        "recall_ms": 2991,
+        "fetch_ms": 1700,
+        "index_rerank_ms": 1604,
+        "total_ms": 6951
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "github",
+          "npm"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "github": 823,
+          "npm": 1079
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 13,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "T02",
+      "category": "tech",
+      "query": "how do I make a Rust async task stop running after a deadline",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 6116,
+      "lumen_total_ms": 6086,
+      "lumen_top3": [
+        "https://github.com/ava-avant-iconic/ts-deadline-scheduler",
+        "https://github.com/mkskart/smartschedule",
+        "https://docs.docker.com/sandboxes-cli/cloud/lifetimes/"
+      ],
+      "bing_top3": [
+        "https://baike.baidu.com/item/do/14078906",
+        "https://www.iciba.com/word?w=do",
+        "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 842,
+        "fetch_ms": 3927,
+        "index_rerank_ms": 1317,
+        "total_ms": 6086
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "github",
+          "npm"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "github": 786,
+          "npm": 805
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 26,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "T03",
+      "category": "tech",
+      "query": "为什么我的 Docker 容器里的 Node 进程收不到 SIGTERM 信号，优雅退出不生效",
+      "lumen_ndcg10": 1.0,
+      "lumen_mrr": 1.0,
+      "lumen_recall10": 1.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 6000,
+      "lumen_total_ms": 5978,
+      "lumen_top3": [
+        "https://github.com/atheriel/sigterm",
+        "https://github.com/abiosoft/node-graceful",
+        "https://github.com/adamwiggins/sigterm"
+      ],
+      "bing_top3": [
+        "https://baike.baidu.com/item/%E4%B8%BA/779148",
+        "https://www.zdic.net/hans/%E4%B8%BA",
+        "https://www.hanyuguoxue.com/zidian/zi-20026"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 827,
+        "fetch_ms": 3994,
+        "index_rerank_ms": 1156,
+        "total_ms": 5978
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "npm",
+          "github"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "npm": 743,
+          "github": 795
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 13,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "T04",
+      "category": "tech",
+      "query": "sqlite wal mode checkpoint 怎么配置才能避免 wal 文件无限增长",
+      "lumen_ndcg10": 0.1564262420075855,
+      "lumen_mrr": 0.3333333333333333,
+      "lumen_recall10": 0.3333333333333333,
+      "bing_ndcg10": 0.4692787260227565,
+      "bing_mrr": 1.0,
+      "bing_recall10": 0.6666666666666666,
+      "lumen_ms": 7161,
+      "lumen_total_ms": 7135,
+      "lumen_top3": [
+        "https://shivekkhurana.com/blog/sqlite-in-production/",
+        "https://github.com/necat101/sqlite-deployment-safety-lab",
+        "https://www.sqlite.org/cgi/src/doc/wal2/doc/wal2.md"
+      ],
+      "bing_top3": [
+        "https://sqlite.org/index.html",
+        "https://www.runoob.com/sqlite/sqlite-tutorial.html",
+        "https://sqlite.org/download.html"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1026,
+        "fetch_ms": 4868,
+        "index_rerank_ms": 1240,
+        "total_ms": 7135
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "github",
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "github": 781,
+          "hn": 1014
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 10,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "T05",
+      "category": "tech",
+      "query": "react useEffect cleanup function 什么时候执行，组件卸载时怎么取消 fetch 请求",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.7039180890341348,
+      "bing_mrr": 1.0,
+      "bing_recall10": 0.6666666666666666,
+      "lumen_ms": 6583,
+      "lumen_total_ms": 6560,
+      "lumen_top3": [
+        "https://www.clientside.dev/blog/react-use-effect-practice-ex",
+        "https://overreacted.io/a-complete-guide-to-useeffect/",
+        "https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-"
+      ],
+      "bing_top3": [
+        "https://react.dev/",
+        "https://zh-hans.react.dev/learn",
+        "https://react.dev/learn"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1174,
+        "fetch_ms": 4193,
+        "index_rerank_ms": 1193,
+        "total_ms": 6560
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "npm",
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "npm": 699,
+          "hn": 1159
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 13,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "T06",
+      "category": "tech",
+      "query": "kubernetes pod 一直 CrashLoopBackOff 怎么排查是哪个容器启动失败",
+      "lumen_ndcg10": 0.5923672393729655,
+      "lumen_mrr": 0.5,
+      "lumen_recall10": 1.0,
+      "bing_ndcg10": 0.6089343949810363,
+      "bing_mrr": 1.0,
+      "bing_recall10": 0.6666666666666666,
+      "lumen_ms": 5367,
+      "lumen_total_ms": 5345,
+      "lumen_top3": [
+        "https://github.com/kiran-kumatkar/k8s-probes-lab",
+        "https://kubernetes.io/docs/tasks/debug/debug-application/det",
+        "https://www.npmjs.com/package/lightship"
+      ],
+      "bing_top3": [
+        "https://kubernetes.io/zh/",
+        "https://kubernetes.io/",
+        "https://cloud.tencent.com/developer/article/2640426"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 977,
+        "fetch_ms": 3158,
+        "index_rerank_ms": 1210,
+        "total_ms": 5345
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "github",
+          "npm"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "github": 677,
+          "npm": 955
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 10,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "T07",
+      "category": "tech",
+      "query": "git 怎么把一个文件从历史提交里彻底删除，包括之前的版本",
+      "lumen_ndcg10": 0.9224327593586003,
+      "lumen_mrr": 1.0,
+      "lumen_recall10": 1.0,
+      "bing_ndcg10": 0.9701918107004182,
+      "bing_mrr": 1.0,
+      "bing_recall10": 1.0,
+      "lumen_ms": 5865,
+      "lumen_total_ms": 5836,
+      "lumen_top3": [
+        "https://github.com/jhradilek/purge-history",
+        "https://github.com/Sir-Ripley/RepoSecretsPurge",
+        "https://github.com/frankvangeest/ironhold-lib-backup-2026090"
+      ],
+      "bing_top3": [
+        "https://git-scm.com/book/zh/v2/%E8%B5%B7%E6%AD%A5-%E5%AE%89%",
+        "https://git-scm.com/install/",
+        "https://github.com/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 943,
+        "fetch_ms": 3818,
+        "index_rerank_ms": 1074,
+        "total_ms": 5836
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "github",
+          "npm"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "github": 749,
+          "npm": 920
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 10,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "T08",
+      "category": "tech",
+      "query": "how does HTTP 412 Precondition Failed differ from 409 Conflict in a REST API",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 6150,
+      "lumen_total_ms": 6127,
+      "lumen_top3": [
+        "https://www.npmjs.com/package/maf-rest",
+        "https://github.com/jupyterhub/configurable-http-proxy",
+        "https://www.npmjs.com/package/@hitchy/plugin-odem-rest"
+      ],
+      "bing_top3": [
+        "https://baike.baidu.com/item/does/12012661",
+        "https://www.iciba.com/word?w=does",
+        "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 821,
+        "fetch_ms": 4039,
+        "index_rerank_ms": 1266,
+        "total_ms": 6127
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "npm",
+          "github"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "npm": 789,
+          "github": 791
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 10,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "T09",
+      "category": "tech",
+      "query": "postgres 为什么我的查询没走索引，EXPLAIN 显示 Seq Scan",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.6666666666666667,
+      "bing_mrr": 1.0,
+      "bing_recall10": 0.6666666666666666,
+      "lumen_ms": 7466,
+      "lumen_total_ms": 7441,
+      "lumen_top3": [
+        "https://github.com/youdozi/postgres-partial-index-explain-ex",
+        "http://tatiyants.com/postgres-query-plan-visualization/",
+        "http://jberkus.github.io/explain_explained/index.html?utm_so"
+      ],
+      "bing_top3": [
+        "https://www.postgresql.org/",
+        "https://www.postgresql.org/download/",
+        "https://www.runoob.com/postgresql/postgresql-tutorial.html"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1026,
+        "fetch_ms": 5166,
+        "index_rerank_ms": 1248,
+        "total_ms": 7441
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "github",
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "github": 833,
+          "hn": 1013
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 10,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "T10",
+      "category": "tech",
+      "query": "docker compose 怎么让多个服务共享同一个网络并互相用服务名访问",
+      "lumen_ndcg10": 0.9441207703658208,
+      "lumen_mrr": 1.0,
+      "lumen_recall10": 1.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 5879,
+      "lumen_total_ms": 5856,
+      "lumen_top3": [
+        "https://docs.docker.com/compose/",
+        "https://docs.docker.com/compose/intro/features-uses/",
+        "https://docs.docker.com/compose/how-tos/multiple-compose-fil"
+      ],
+      "bing_top3": [
+        "https://www.docker.com/",
+        "https://www.runoob.com/docker/docker-tutorial.html",
+        "https://zhuanlan.zhihu.com/p/1892960016316748037"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 879,
+        "fetch_ms": 3857,
+        "index_rerank_ms": 1121,
+        "total_ms": 5856
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "github",
+          "npm"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "github": 797,
+          "npm": 854
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 10,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "A01",
+      "category": "academic",
+      "query": "评估 RAG 检索质量的基准数据集有哪些",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 7600,
+      "lumen_total_ms": 7573,
+      "lumen_top3": [
+        "https://doi.org/10.70314/is.2024.scai.538",
+        "https://doi.org/10.21203/rs.3.rs-10463153/v1",
+        "https://doi.org/10.21203/rs.3.rs-11565315/v1"
+      ],
+      "bing_top3": [
+        "https://baike.baidu.com/item/%E8%AF%84%E4%BC%B0/396913",
+        "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_",
+        "https://movie.douban.com/subject/36452788/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 2324,
+        "fetch_ms": 3873,
+        "index_rerank_ms": 1376,
+        "total_ms": 7573
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "crossref"
+        ],
+        "sources_ok": [
+          "crossref"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "crossref": 2316
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 9,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "A02",
+      "category": "academic",
+      "query": "what is the difference between dense retrieval and sparse retrieval",
+      "lumen_ndcg10": 0.5928365749902511,
+      "lumen_mrr": 0.5,
+      "lumen_recall10": 1.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 6088,
+      "lumen_total_ms": 6065,
+      "lumen_top3": [
+        "https://opensearch.org/blog/introducing-new-opensearch-spars",
+        "https://arxiv.org/abs/2307.16779",
+        "https://arxiv.org/abs/2212.10496"
+      ],
+      "bing_top3": [
+        "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%",
+        "https://global.bing.com/dict/search?q=difference&FORM=BDVSP6",
+        "https://www.iciba.com/word?w=difference"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1009,
+        "fetch_ms": 3675,
+        "index_rerank_ms": 1381,
+        "total_ms": 6065
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn"
+        ],
+        "sources_ok": [
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "hn": 1000
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 8,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "A03",
+      "category": "academic",
+      "query": "HyDE 假设文档嵌入 论文 检索增强",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.1564262420075855,
+      "bing_mrr": 0.14285714285714285,
+      "bing_recall10": 0.3333333333333333,
+      "lumen_ms": 10404,
+      "lumen_total_ms": 10376,
+      "lumen_top3": [
+        "https://doi.org/10.5040/9781350919952",
+        "https://doi.org/10.55277/researchhub.thntgzp6.1",
+        "https://doi.org/10.1038/scientificamerican07241886-8802supp"
+      ],
+      "bing_top3": [
+        "https://baike.baidu.com/item/Hyde/168266",
+        "https://zhuanlan.zhihu.com/p/685943610",
+        "https://www.hyde.com/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 3836,
+        "fetch_ms": 5228,
+        "index_rerank_ms": 1312,
+        "total_ms": 10376
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "crossref"
+        ],
+        "sources_ok": [
+          "crossref"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "crossref": 3828
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 8,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "A04",
+      "category": "academic",
+      "query": "ColBERT late interaction 的 MaxSim 是怎么算的",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.5726073975563164,
+      "bing_mrr": 0.3333333333333333,
+      "bing_recall10": 1.0,
+      "lumen_ms": 9722,
+      "lumen_total_ms": 9703,
+      "lumen_top3": [
+        "https://doi.org/10.5744/florida/9780813056883.003.0003",
+        "https://doi.org/10.2307/j.ctvx06zw4.7",
+        "https://doi.org/10.1017/cbo9780511486722.002"
+      ],
+      "bing_top3": [
+        "https://zhuanlan.zhihu.com/p/138703309",
+        "https://baike.baidu.com/item/%E5%8F%B2%E8%92%82%E8%8A%AC%C2%",
+        "https://arxiv.org/abs/2004.12832"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 2285,
+        "fetch_ms": 6126,
+        "index_rerank_ms": 1291,
+        "total_ms": 9703
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "crossref"
+        ],
+        "sources_ok": [
+          "crossref"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "crossref": 2274
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 11,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "A05",
+      "category": "academic",
+      "query": "Reciprocal Rank Fusion 论文 公式 为什么 k 取 60",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 11309,
+      "lumen_total_ms": 11275,
+      "lumen_top3": [
+        "https://doi.org/10.5040/9781350919952",
+        "https://doi.org/10.55277/researchhub.thntgzp6.1",
+        "https://doi.org/10.55277/researchhub.r81v55vo.1"
+      ],
+      "bing_top3": [
+        "https://wx.qq.com/",
+        "https://weixin.qq.com/",
+        "https://pc.weixin.qq.com/?platform=wx&lang=zh_CN"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 2946,
+        "fetch_ms": 7125,
+        "index_rerank_ms": 1204,
+        "total_ms": 11275
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "crossref"
+        ],
+        "sources_ok": [
+          "crossref"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "crossref": 2938
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 8,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "A06",
+      "category": "academic",
+      "query": "SimpleQA benchmark factual accuracy long form answers",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 7836,
+      "lumen_total_ms": 7815,
+      "lumen_top3": [
+        "https://doi.org/10.21203/rs.3.rs-11074536/v1",
+        "https://doi.org/10.18653/2026.findings-aacl.7",
+        "https://doi.org/10.1016/j.jval.2026.09.1476"
+      ],
+      "bing_top3": [
+        "https://bcut.bilibili.cn/",
+        "https://bcut.bilibili.cn/x/bcut/pc/upgrade?version=0"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 2525,
+        "fetch_ms": 3939,
+        "index_rerank_ms": 1351,
+        "total_ms": 7815
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "crossref"
+        ],
+        "sources_ok": [
+          "crossref"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "crossref": 2515
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 10,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "A07",
+      "category": "academic",
+      "query": "bge-reranker-v2-m3 参数 多语言 cross-encoder 延迟",
+      "lumen_ndcg10": 0.72504481871469,
+      "lumen_mrr": 1.0,
+      "lumen_recall10": 1.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 4545,
+      "lumen_total_ms": 4525,
+      "lumen_top3": [
+        "https://github.com/janpow77/reranker-service",
+        "https://www.npmjs.com/package/@graphorin/reranker-transforme",
+        "https://github.com/youssefsalem321/arabic-bank-search"
+      ],
+      "bing_top3": [
+        "https://bge.baai.ac.cn/",
+        "https://baike.baidu.com/item/BGE/67433534",
+        "https://zhuanlan.zhihu.com/p/676410726"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 771,
+        "fetch_ms": 3286,
+        "index_rerank_ms": 469,
+        "total_ms": 4525
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "npm",
+          "github"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "npm": 668,
+          "github": 738
+        },
+        "n_pending_cancelled": 1,
+        "shard_error": "ValueError: Syntax Error: bge-reranker-v2-m3 cross-encoder reranker bge - rerank"
+      }
+    },
+    {
+      "id": "A08",
+      "category": "academic",
+      "query": "SPLADE sparse representation 稀疏检索 论文",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 5278,
+      "lumen_total_ms": 5236,
+      "lumen_top3": [
+        "https://kubernetes.io/docs/reference/kubernetes-api/rbac/clu",
+        "https://kubernetes.io/docs/reference/kubernetes-api/rbac/clu",
+        "https://kubernetes.io/docs/reference/kubernetes-api/networki"
+      ],
+      "bing_top3": [
+        "https://www.deepseek.com/",
+        "https://cdn.deepseek.com/chat-demo",
+        "https://api-docs.deepseek.com/zh-cn/quick_start/agent_integr"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 4017,
+        "fetch_ms": 1,
+        "index_rerank_ms": 1218,
+        "total_ms": 5236
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "crossref"
+        ],
+        "sources_ok": [],
+        "sources_failed": [],
+        "elapsed_ms": {},
+        "n_pending_cancelled": 1,
+        "shard_ms": 10,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "A09",
+      "category": "academic",
+      "query": "why does BM25 outperform dense retrieval on out-of-domain zero-shot",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 6755,
+      "lumen_total_ms": 6732,
+      "lumen_top3": [
+        "https://news.ycombinator.com/item?id=36686720",
+        "https://news.ycombinator.com/item?id=36686430",
+        "https://news.ycombinator.com/item?id=36692684"
+      ],
+      "bing_top3": [
+        "https://baike.baidu.com/item/why/73467",
+        "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%",
+        "https://dictionary.cambridge.org/dictionary/english/why"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1718,
+        "fetch_ms": 3767,
+        "index_rerank_ms": 1247,
+        "total_ms": 6732
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "github",
+          "npm",
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "github": 597,
+          "npm": 1090,
+          "hn": 1704
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 14,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "A10",
+      "category": "academic",
+      "query": "Qwen3-Embedding-0.6B MTEB 分数 维度 指令感知",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.5377444568616295,
+      "bing_mrr": 0.5,
+      "bing_recall10": 1.0,
+      "lumen_ms": 4366,
+      "lumen_total_ms": 4339,
+      "lumen_top3": [],
+      "bing_top3": [
+        "https://qwen.ai/home",
+        "https://github.com/QwenLM/Qwen3",
+        "https://qwen-3.com/zh"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 4024,
+        "fetch_ms": 0,
+        "index_rerank_ms": 315,
+        "total_ms": 4339
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "crossref"
+        ],
+        "sources_ok": [],
+        "sources_failed": [],
+        "elapsed_ms": {},
+        "n_pending_cancelled": 1,
+        "shard_error": "ValueError: Syntax Error: Qwen3-Embedding-0 MTEB dimensions Qwen3 - Embedding - "
+      }
+    },
+    {
+      "id": "E01",
+      "category": "entity",
+      "query": "什么是 SPLADE 稀疏检索",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 5143,
+      "lumen_total_ms": 5119,
+      "lumen_top3": [
+        "https://docs.djangoproject.com/el/2.0/howto/outputting-csv/",
+        "https://docs.djangoproject.com/el/3.0/howto/outputting-csv/",
+        "https://docs.djangoproject.com/el/2.2/howto/outputting-csv/"
+      ],
+      "bing_top3": [
+        "https://baike.baidu.com/item/%E4%BB%80%E4%B9%88/65665",
+        "https://www.hanyuguoxue.com/cidian/ci-ee7391d26",
+        "https://www.zdic.net/hans/%E4%BB%80%E4%B9%88"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 4013,
+        "fetch_ms": 1,
+        "index_rerank_ms": 1105,
+        "total_ms": 5119
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "crossref"
+        ],
+        "sources_ok": [],
+        "sources_failed": [],
+        "elapsed_ms": {},
+        "n_pending_cancelled": 1,
+        "shard_ms": 9,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "E02",
+      "category": "entity",
+      "query": "Common Crawl 是什么 最新版本 2026",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 7268,
+      "lumen_total_ms": 7231,
+      "lumen_top3": [
+        "http://www.youtube.com/watch?v=nUQsRPJ1dYw&feature=player_em",
+        "https://hacks.mozilla.org/2014/05/asm-js-performance-improve",
+        "https://docs.djangoproject.com/el/3.0/howto/upgrade-version/"
+      ],
+      "bing_top3": [
+        "https://www.commonapp.org/",
+        "https://baike.baidu.com/item/common/19145493",
+        "https://www.iciba.com/word?w=common"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1304,
+        "fetch_ms": 4825,
+        "index_rerank_ms": 1102,
+        "total_ms": 7231
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn"
+        ],
+        "sources_ok": [
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "hn": 1293
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 11,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "E03",
+      "category": "entity",
+      "query": "OpenAlex 学术 API 免费吗 怎么申请 key",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.7653606369886218,
+      "bing_mrr": 1.0,
+      "bing_recall10": 0.6666666666666666,
+      "lumen_ms": 4765,
+      "lumen_total_ms": 4745,
+      "lumen_top3": [
+        "https://github.com/open-free-llm-api/awesome-freellm-apis",
+        "https://github.com/mnfst/awesome-free-llm-apis",
+        "https://github.com/public-api-lists/public-api-lists"
+      ],
+      "bing_top3": [
+        "https://openalex.org/",
+        "https://openalex.org/works",
+        "https://baike.baidu.com/item/OpenAlex/67283688"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 928,
+        "fetch_ms": 2314,
+        "index_rerank_ms": 1503,
+        "total_ms": 4745
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "github",
+          "npm"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "github": 770,
+          "npm": 905
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 11,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "E04",
+      "category": "entity",
+      "query": "Stack Exchange API 无 key 配额是多少",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 6021,
+      "lumen_total_ms": 6002,
+      "lumen_top3": [
+        "http://gmailsharedtasks.com/blog",
+        "https://twitter.com/XDevelopers/status/1770153665782808637",
+        "https://docs.djangoproject.com/el/2.0/misc/api-stability/"
+      ],
+      "bing_top3": [
+        "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%",
+        "https://baike.baidu.com/item/%E6%A0%88/12808149",
+        "https://www.runoob.com/cplusplus/cpp-libs-stack.html"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1403,
+        "fetch_ms": 3110,
+        "index_rerank_ms": 1489,
+        "total_ms": 6002
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn"
+        ],
+        "sources_ok": [
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "hn": 1393
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 9,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "E05",
+      "category": "entity",
+      "query": "what is Brave Search API free tier limit",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 5197,
+      "lumen_total_ms": 5173,
+      "lumen_top3": [
+        "https://docs.djangoproject.com/el/1.11/misc/",
+        "https://docs.djangoproject.com/el/4.0/misc/",
+        "https://docs.djangoproject.com/el/6.0/misc/"
+      ],
+      "bing_top3": [
+        "https://brave-apps.com/",
+        "https://brave-apps.com/en/",
+        "https://apps.microsoft.com/detail/xp8c9qzms2pc1t?hl=zh-Hans-"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 4028,
+        "fetch_ms": 1,
+        "index_rerank_ms": 1144,
+        "total_ms": 5173
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn"
+        ],
+        "sources_ok": [],
+        "sources_failed": [],
+        "elapsed_ms": {},
+        "n_pending_cancelled": 1,
+        "shard_ms": 10,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "E06",
+      "category": "entity",
+      "query": "GitHub REST API 搜索代码需要什么权限 PAT",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.23246816500236997,
+      "bing_mrr": 0.2,
+      "bing_recall10": 0.6666666666666666,
+      "lumen_ms": 4544,
+      "lumen_total_ms": 4522,
+      "lumen_top3": [
+        "https://github.com/narenaryan/Falcon-REST-API-Pattern",
+        "https://github.com/Gabegi/entity-framework-core-repository-p",
+        "https://github.com/claclacla/Building-a-Node-Express.js-Rest"
+      ],
+      "bing_top3": [
+        "https://github.com/",
+        "https://github.tw.cn/",
+        "https://help.github.com/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1070,
+        "fetch_ms": 2023,
+        "index_rerank_ms": 1429,
+        "total_ms": 4522
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "github",
+          "npm"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "github": 842,
+          "npm": 1049
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 9,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "E07",
+      "category": "entity",
+      "query": "npm registry search API 返回字段 downloads dependents",
+      "lumen_ndcg10": 0.9961237079603873,
+      "lumen_mrr": 1.0,
+      "lumen_recall10": 1.0,
+      "bing_ndcg10": 0.11144030331080153,
+      "bing_mrr": 0.16666666666666666,
+      "bing_recall10": 0.3333333333333333,
+      "lumen_ms": 4479,
+      "lumen_total_ms": 4447,
+      "lumen_top3": [
+        "https://github.com/ropensci/npi",
+        "https://github.com/nirholas/lyra-registry",
+        "https://github.com/Jman-Github/Patch-Bundle-Registry"
+      ],
+      "bing_top3": [
+        "https://www.npmjs.com/",
+        "https://nodejs.org/en/download",
+        "https://www.npmjs.com/package/npm"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1240,
+        "fetch_ms": 1858,
+        "index_rerank_ms": 1349,
+        "total_ms": 4447
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "github",
+          "npm"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "github": 867,
+          "npm": 1217
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 10,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "E08",
+      "category": "entity",
+      "query": "Hacker News Algolia API 怎么按时间排序搜索",
+      "lumen_ndcg10": 1.0,
+      "lumen_mrr": 1.0,
+      "lumen_recall10": 1.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 5422,
+      "lumen_total_ms": 5405,
+      "lumen_top3": [
+        "https://github.com/covid19india/api",
+        "https://github.com/disease-sh/API",
+        "https://github.com/openshift/api"
+      ],
+      "bing_top3": [
+        "https://baike.baidu.com/item/%E9%BB%91%E5%AE%A2/118396",
+        "https://www.hackerrank.com/",
+        "https://www.hackerone.com/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 865,
+        "fetch_ms": 3262,
+        "index_rerank_ms": 1279,
+        "total_ms": 5405
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "npm",
+          "github"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "npm": 734,
+          "github": 830
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 11,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "E09",
+      "category": "entity",
+      "query": "arXiv API max_results 限制 30000 是真是假",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 1.0,
+      "bing_mrr": 1.0,
+      "bing_recall10": 1.0,
+      "lumen_ms": 12558,
+      "lumen_total_ms": 12541,
+      "lumen_top3": [
+        "https://doi.org/10.63485/xwpxy-vw017",
+        "https://doi.org/10.63485/9a1hj-b9a20",
+        "https://docs.docker.com/reference/api/sandboxes/latest/"
+      ],
+      "bing_top3": [
+        "https://arxiv.org/",
+        "https://arxiv.org/login",
+        "https://zhuanlan.zhihu.com/p/2019340359319209416"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 2403,
+        "fetch_ms": 9023,
+        "index_rerank_ms": 1115,
+        "total_ms": 12541
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "crossref"
+        ],
+        "sources_ok": [
+          "crossref"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "crossref": 2389
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 14,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "E10",
+      "category": "entity",
+      "query": "PubMed E-utilities 无 key 限速 每秒几次",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 4424,
+      "lumen_total_ms": 4410,
+      "lumen_top3": [
+        "https://news.ycombinator.com/item?id=8126180",
+        "https://news.ycombinator.com/item?id=15153457",
+        "https://news.ycombinator.com/item?id=156761"
+      ],
+      "bing_top3": [
+        "https://pubmed.ncbi.nlm.nih.gov/",
+        "https://pubmed.ncbi.nlm.nih.gov/12438481/",
+        "https://pmc.ncbi.nlm.nih.gov/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 961,
+        "fetch_ms": 3071,
+        "index_rerank_ms": 378,
+        "total_ms": 4410
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn"
+        ],
+        "sources_ok": [
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "hn": 953
+        },
+        "n_pending_cancelled": 0,
+        "shard_error": "ValueError: Syntax Error: E-utilities utilities PubMed E - utilities key 限速 每秒 几"
+      }
+    },
+    {
+      "id": "N01",
+      "category": "news",
+      "query": "2026 年 12 月 Common Crawl 最新版本是哪一版",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 6422,
+      "lumen_total_ms": 6403,
+      "lumen_top3": [
+        "http://www.youtube.com/watch?v=nUQsRPJ1dYw&feature=player_em",
+        "https://docs.djangoproject.com/el/2.0/howto/upgrade-version/",
+        "https://forum.dlang.org/thread/nuphsvwkdlygdcxaihwf@forum.dl"
+      ],
+      "bing_top3": [
+        "https://baike.baidu.com/item/2026%E5%B9%B4/0",
+        "https://www.gov.cn/gongbao/2025/issue_12406/202511/content_7",
+        "https://chinacalendar.app/zh-cn/2026-china-holidays"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 2051,
+        "fetch_ms": 3266,
+        "index_rerank_ms": 1085,
+        "total_ms": 6403
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn"
+        ],
+        "sources_ok": [
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "hn": 2042
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 9,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "N02",
+      "category": "news",
+      "query": "Nebius 收购 Tavily 什么时候",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 5451,
+      "lumen_total_ms": 5437,
+      "lumen_top3": [
+        "https://openai.com/index/our-decision-on-cursor-following-it",
+        "http://www.codusoperandi.com/posts/how-i-screwed-up-my-googl",
+        "http://techcrunch.com/2014/08/25/amazon-will-officially-acqu"
+      ],
+      "bing_top3": [
+        "https://nebius.com/",
+        "https://nebius.com/about",
+        "https://baike.baidu.com/item/Nebius%20Group/64666148"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1179,
+        "fetch_ms": 3094,
+        "index_rerank_ms": 1164,
+        "total_ms": 5437
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn"
+        ],
+        "sources_ok": [
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "hn": 1170
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 8,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "N03",
+      "category": "news",
+      "query": "Whoogle 停止维护 2026 公告",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 5488,
+      "lumen_total_ms": 5469,
+      "lumen_top3": [
+        "https://news.ycombinator.com/item?id=27246466",
+        "https://news.ycombinator.com/item?id=25446391",
+        "https://news.ycombinator.com/item?id=43262822"
+      ],
+      "bing_top3": [
+        "https://apps.microsoft.com/detail/xpdl1x0tzw4wdc?hl=zh-CN&gl",
+        "https://pc.qq.com/detail/4/detail_26404.html",
+        "https://pc.qq.com/detail/7/detail_57747.html"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1420,
+        "fetch_ms": 3101,
+        "index_rerank_ms": 948,
+        "total_ms": 5469
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn"
+        ],
+        "sources_ok": [
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "hn": 1411
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 9,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "N04",
+      "category": "news",
+      "query": "Jina AI 被 Elastic 收购 2025 年 10 月",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.932521091954824,
+      "bing_mrr": 1.0,
+      "bing_recall10": 1.0,
+      "lumen_ms": 6410,
+      "lumen_total_ms": 6392,
+      "lumen_top3": [
+        "https://openai.com/index/our-decision-on-cursor-following-it",
+        "https://newsroom.ibm.com/2025-02-27-ibm-completes-acquisitio",
+        "http://www.codusoperandi.com/posts/how-i-screwed-up-my-googl"
+      ],
+      "bing_top3": [
+        "https://jina.ai/zh-CN/",
+        "https://jina.ai/",
+        "https://jinaai.aiproducthub.cn/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 2088,
+        "fetch_ms": 3111,
+        "index_rerank_ms": 1192,
+        "total_ms": 6392
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn"
+        ],
+        "sources_ok": [
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "hn": 2079
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 9,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "N05",
+      "category": "news",
+      "query": "Exa 融资 2026 估值 D 轮",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.9469024295259745,
+      "bing_mrr": 1.0,
+      "bing_recall10": 1.0,
+      "lumen_ms": 5520,
+      "lumen_total_ms": 5498,
+      "lumen_top3": [
+        "https://www.cnbc.com/2018/03/26/intercoms-new-funding-brings",
+        "https://consensys.net/blog/press-release/consensys-raises-45",
+        "https://www.bloomberg.com/news/articles/2023-12-22/openai-in"
+      ],
+      "bing_top3": [
+        "https://exa.ai/",
+        "https://exa.aiproducthub.cn/",
+        "https://exaexpo.com.au/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1179,
+        "fetch_ms": 3238,
+        "index_rerank_ms": 1081,
+        "total_ms": 5498
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn"
+        ],
+        "sources_ok": [
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "hn": 1170
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 8,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "N06",
+      "category": "news",
+      "query": "GDELT DOC API 5 秒 1 次限速",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.6508205185601091,
+      "bing_mrr": 1.0,
+      "bing_recall10": 0.6666666666666666,
+      "lumen_ms": 5866,
+      "lumen_total_ms": 5851,
+      "lumen_top3": [
+        "https://docs.djangoproject.com/el/2.0/misc/api-stability/",
+        "https://docs.djangoproject.com/el/2.1/misc/api-stability/",
+        "https://docs.djangoproject.com/el/1.10/misc/api-stability/"
+      ],
+      "bing_top3": [
+        "https://gdeltproject.org/",
+        "https://gdelt.github.io/",
+        "https://gde.bnu.edu.cn/share?type=datainfo"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1426,
+        "fetch_ms": 3367,
+        "index_rerank_ms": 1057,
+        "total_ms": 5851
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn"
+        ],
+        "sources_ok": [
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "hn": 1417
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 9,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "N07",
+      "category": "news",
+      "query": "Crawl4AI 0.9.7 release notes",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.9469024295259745,
+      "bing_mrr": 1.0,
+      "bing_recall10": 1.0,
+      "lumen_ms": 5012,
+      "lumen_total_ms": 4993,
+      "lumen_top3": [
+        "https://kubernetes.io/docs/contribute/new-content/new-featur",
+        "https://docs.djangoproject.com/el/1.11/howto/upgrade-version",
+        "https://docs.djangoproject.com/el/2.0/howto/upgrade-version/"
+      ],
+      "bing_top3": [
+        "https://github.com/unclecode/crawl4ai",
+        "https://crawl4ai.org/",
+        "https://docs.crawl4ai.cn/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 4032,
+        "fetch_ms": 1,
+        "index_rerank_ms": 959,
+        "total_ms": 4993
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn"
+        ],
+        "sources_ok": [],
+        "sources_failed": [],
+        "elapsed_ms": {},
+        "n_pending_cancelled": 1,
+        "shard_ms": 16,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "N08",
+      "category": "news",
+      "query": "Firecrawl Alexandria 索引库 云版",
+      "lumen_ndcg10": 1.0,
+      "lumen_mrr": 1.0,
+      "lumen_recall10": 1.0,
+      "bing_ndcg10": 0.786472491992557,
+      "bing_mrr": 1.0,
+      "bing_recall10": 1.0,
+      "lumen_ms": 7861,
+      "lumen_total_ms": 7847,
+      "lumen_top3": [
+        "https://github.com/unknwon/go-study-index",
+        "https://github.com/run-llama/llama_index",
+        "https://github.com/HowProgrammingWorks/Index"
+      ],
+      "bing_top3": [
+        "https://www.firecrawl.dev/",
+        "https://firecrawl.org.cn/",
+        "https://docs.firecrawl.org.cn/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1045,
+        "fetch_ms": 5503,
+        "index_rerank_ms": 1299,
+        "total_ms": 7847
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "github",
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "github": 783,
+          "hn": 1035
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 8,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "N09",
+      "category": "news",
+      "query": "Perplexica 改名 Vane 2026",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 3392,
+      "lumen_total_ms": 3378,
+      "lumen_top3": [
+        "https://www.npmjs.com/package/magpie-vane",
+        "https://kubernetes.io/releases/1.36/",
+        "https://kubernetes.io/releases/1.35/"
+      ],
+      "bing_top3": [
+        "https://www.deepseekch.com/",
+        "https://deepseekmo.com.cn/",
+        "https://www.deepseek.com/harness/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1664,
+        "fetch_ms": 994,
+        "index_rerank_ms": 720,
+        "total_ms": 3378
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "github",
+          "npm",
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "github": 561,
+          "npm": 670,
+          "hn": 1655
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 9,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "N10",
+      "category": "news",
+      "query": "OpenSearch Software Foundation Linux Foundation 2024",
+      "lumen_ndcg10": 1.0,
+      "lumen_mrr": 1.0,
+      "lumen_recall10": 1.0,
+      "bing_ndcg10": 1.0,
+      "bing_mrr": 1.0,
+      "bing_recall10": 1.0,
+      "lumen_ms": 5647,
+      "lumen_total_ms": 5632,
+      "lumen_top3": [
+        "https://www.linuxfoundation.org/press/linux-foundation-annou",
+        "https://opensearch.org/blog/building-the-future-of-OpenSearc",
+        "https://opensearch.org/blog/cern-joins-the-opensearch-softwa"
+      ],
+      "bing_top3": [
+        "https://opensearch.org/",
+        "https://opensearch.org.cn/",
+        "https://opensearch.org/downloads/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1453,
+        "fetch_ms": 3197,
+        "index_rerank_ms": 982,
+        "total_ms": 5632
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "github",
+          "npm",
+          "hn"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "github": 584,
+          "npm": 804,
+          "hn": 1445
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 8,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "G01",
+      "category": "agent",
+      "query": "opencode mcp config",
+      "lumen_ndcg10": 1.0,
+      "lumen_mrr": 1.0,
+      "lumen_recall10": 1.0,
+      "bing_ndcg10": 0.8595386188951745,
+      "bing_mrr": 1.0,
+      "bing_recall10": 1.0,
+      "lumen_ms": 4125,
+      "lumen_total_ms": 4108,
+      "lumen_top3": [
+        "https://github.com/joelhooks/opencode-config",
+        "https://github.com/icysaintdx/OpenCode-Config-Manager",
+        "https://github.com/ziho7/opencode-config"
+      ],
+      "bing_top3": [
+        "https://opencode.ai/docs/mcp-servers/",
+        "https://opencode.ai/docs/zh-cn/mcp-servers/",
+        "https://www.runoob.com/opencode/opencode-mcp.html"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 811,
+        "fetch_ms": 2069,
+        "index_rerank_ms": 1227,
+        "total_ms": 4108
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "npm",
+          "github"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "npm": 704,
+          "github": 780
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 8,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "G02",
+      "category": "agent",
+      "query": "python asyncio timeout handling",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.25576609269193357,
+      "bing_mrr": 0.25,
+      "bing_recall10": 0.6666666666666666,
+      "lumen_ms": 4388,
+      "lumen_total_ms": 4371,
+      "lumen_top3": [
+        "https://github.com/dicnunz/asyncio-timeouts",
+        "https://github.com/atomlong/python-async-timeout",
+        "https://github.com/MatteoH2O1999/timeout_decorator"
+      ],
+      "bing_top3": [
+        "https://www.python.org/",
+        "https://www.python.org/downloads/",
+        "https://www.runoob.com/python/python-tutorial.html"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1018,
+        "fetch_ms": 2155,
+        "index_rerank_ms": 1199,
+        "total_ms": 4371
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "github",
+          "npm"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "github": 780,
+          "npm": 995
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 9,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "G03",
+      "category": "agent",
+      "query": "sqlite wal checkpoint",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.4692787260227565,
+      "bing_mrr": 1.0,
+      "bing_recall10": 0.6666666666666666,
+      "lumen_ms": 4280,
+      "lumen_total_ms": 4262,
+      "lumen_top3": [
+        "https://github.com/agentscope-ai-java/sqlite-wal-doctor",
+        "https://www.npmjs.com/package/@obsku/checkpoint-sqlite",
+        "https://github.com/hasinhayder/tyro-checkpoint"
+      ],
+      "bing_top3": [
+        "https://sqlite.org/index.html",
+        "https://www.runoob.com/sqlite/sqlite-tutorial.html",
+        "https://sqlite.org/download.html"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 823,
+        "fetch_ms": 2136,
+        "index_rerank_ms": 1302,
+        "total_ms": 4262
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "npm",
+          "github"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "npm": 738,
+          "github": 793
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 7,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "G04",
+      "category": "agent",
+      "query": "modelcontextprotocol python sdk",
+      "lumen_ndcg10": 0.9588784695795226,
+      "lumen_mrr": 1.0,
+      "lumen_recall10": 1.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 3985,
+      "lumen_total_ms": 3967,
+      "lumen_top3": [
+        "https://github.com/mrexodia/zeromcp",
+        "https://github.com/runreal/unreal-mcp",
+        "https://www.npmjs.com/package/@modelcontextprotocol/sdk"
+      ],
+      "bing_top3": [
+        "https://v.qq.com/",
+        "https://v.qq.com/download.html",
+        "https://m.v.qq.com/index.html?ptag=v.qq.com%23v.index.adapto"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 778,
+        "fetch_ms": 2013,
+        "index_rerank_ms": 1176,
+        "total_ms": 3967
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "github",
+          "npm"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "github": 742,
+          "npm": 756
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 9,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "G05",
+      "category": "agent",
+      "query": "github mcp server create issue",
+      "lumen_ndcg10": 1.0,
+      "lumen_mrr": 1.0,
+      "lumen_recall10": 1.0,
+      "bing_ndcg10": 0.7017468910251266,
+      "bing_mrr": 1.0,
+      "bing_recall10": 1.0,
+      "lumen_ms": 6677,
+      "lumen_total_ms": 6661,
+      "lumen_top3": [
+        "https://github.com/itzkrishop/create-mc-server",
+        "https://github.com/lucast1574/GSP-GITHUB-SERVER-PROJECT",
+        "https://github.com/surf-build/surf"
+      ],
+      "bing_top3": [
+        "https://github.com/",
+        "https://github.tw.cn/",
+        "https://help.github.com/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 893,
+        "fetch_ms": 4489,
+        "index_rerank_ms": 1279,
+        "total_ms": 6661
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "hn",
+          "github"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "hn": 864,
+          "github": 858
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 9,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "G06",
+      "category": "agent",
+      "query": "exa mcp server remote url",
+      "lumen_ndcg10": 0.267866545318387,
+      "lumen_mrr": 0.3333333333333333,
+      "lumen_recall10": 0.6666666666666666,
+      "bing_ndcg10": 0.7017468910251266,
+      "bing_mrr": 1.0,
+      "bing_recall10": 1.0,
+      "lumen_ms": 6025,
+      "lumen_total_ms": 6010,
+      "lumen_top3": [
+        "https://www.npmjs.com/package/mcp-server-zapsign",
+        "https://www.npmjs.com/package/@agentbox/mcp-server",
+        "https://github.com/acmesh-official/acme.sh/issues/4659"
+      ],
+      "bing_top3": [
+        "https://exa.ai/",
+        "https://exa.aiproducthub.cn/",
+        "https://exaexpo.com.au/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 971,
+        "fetch_ms": 3745,
+        "index_rerank_ms": 1294,
+        "total_ms": 6010
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "hn",
+          "npm"
+        ],
+        "sources_failed": [
+          "github:403"
+        ],
+        "elapsed_ms": {
+          "hn": 814,
+          "npm": 953
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 8,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "G07",
+      "category": "agent",
+      "query": "tavily search api advanced chunks_per_source",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.9741985009219541,
+      "bing_mrr": 1.0,
+      "bing_recall10": 1.0,
+      "lumen_ms": 3243,
+      "lumen_total_ms": 3228,
+      "lumen_top3": [
+        "https://www.npmjs.com/package/tavily-mcp",
+        "https://www.npmjs.com/package/@tavily/ai-sdk",
+        "https://www.npmjs.com/package/@tavily/n8n-nodes-tavily"
+      ],
+      "bing_top3": [
+        "https://www.tavily.com/",
+        "https://tavily.org/",
+        "https://tavily.aiproducthub.cn/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 1132,
+        "fetch_ms": 986,
+        "index_rerank_ms": 1110,
+        "total_ms": 3228
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "npm",
+          "hn"
+        ],
+        "sources_failed": [
+          "github:403"
+        ],
+        "elapsed_ms": {
+          "npm": 675,
+          "hn": 1122
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 10,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "G08",
+      "category": "agent",
+      "query": "brave search api web search endpoint",
+      "lumen_ndcg10": 0.0,
+      "lumen_mrr": 0.0,
+      "lumen_recall10": 0.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 7140,
+      "lumen_total_ms": 7119,
+      "lumen_top3": [
+        "https://brave.com/search-and-web-discovery/",
+        "https://www.npmjs.com/package/@brave/n8n-nodes-brave-search",
+        "https://www.npmjs.com/package/@openclaw/brave-plugin"
+      ],
+      "bing_top3": [
+        "https://brave-apps.com/",
+        "https://brave-apps.com/en/",
+        "https://apps.microsoft.com/detail/xp8c9qzms2pc1t?hl=zh-Hans-"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 2245,
+        "fetch_ms": 3794,
+        "index_rerank_ms": 1080,
+        "total_ms": 7119
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "hn",
+          "npm"
+        ],
+        "sources_failed": [
+          "github:403"
+        ],
+        "elapsed_ms": {
+          "hn": 1376,
+          "npm": 2225
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 9,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "G09",
+      "category": "agent",
+      "query": "common crawl index api url output json",
+      "lumen_ndcg10": 0.5173087569496825,
+      "lumen_mrr": 0.25,
+      "lumen_recall10": 1.0,
+      "bing_ndcg10": 0.0,
+      "bing_mrr": 0.0,
+      "bing_recall10": 0.0,
+      "lumen_ms": 7514,
+      "lumen_total_ms": 7500,
+      "lumen_top3": [
+        "https://www.npmjs.com/package/commoncrawl-mcp",
+        "http://www.readwriteweb.com/archives/common_crawl_foundation",
+        "http://matpalm.com/blog/2011/12/10/common_crawl_visible_text"
+      ],
+      "bing_top3": [
+        "https://www.commonapp.org/",
+        "https://baike.baidu.com/item/common/19145493",
+        "https://www.iciba.com/word?w=common"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 933,
+        "fetch_ms": 5460,
+        "index_rerank_ms": 1107,
+        "total_ms": 7500
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "hn",
+          "npm"
+        ],
+        "sources_failed": [
+          "github:403"
+        ],
+        "elapsed_ms": {
+          "hn": 892,
+          "npm": 912
+        },
+        "n_pending_cancelled": 0,
+        "shard_ms": 10,
+        "shard_hits": 10
+      }
+    },
+    {
+      "id": "G10",
+      "category": "agent",
+      "query": "firecrawl self host docker compose redis postgres",
+      "lumen_ndcg10": 0.8125584070037746,
+      "lumen_mrr": 0.5,
+      "lumen_recall10": 1.0,
+      "bing_ndcg10": 0.786472491992557,
+      "bing_mrr": 1.0,
+      "bing_recall10": 1.0,
+      "lumen_ms": 6296,
+      "lumen_total_ms": 6283,
+      "lumen_top3": [
+        "https://docs.docker.com/compose/gettingstarted/",
+        "https://github.com/tekgnosis-net/firecrawl-dashboard",
+        "https://github.com/groktopus/groktocrawl"
+      ],
+      "bing_top3": [
+        "https://www.firecrawl.dev/",
+        "https://firecrawl.org.cn/",
+        "https://docs.firecrawl.org.cn/"
+      ],
+      "lumen_timing": {
+        "rewrite_ms": 0,
+        "recall_ms": 845,
+        "fetch_ms": 4335,
+        "index_rerank_ms": 1103,
+        "total_ms": 6283
+      },
+      "lumen_diag": {
+        "sources_tried": [
+          "hn",
+          "npm",
+          "github"
+        ],
+        "sources_ok": [
+          "npm",
+          "github"
+        ],
+        "sources_failed": [],
+        "elapsed_ms": {
+          "npm": 809,
+          "github": 812
+        },
+        "n_pending_cancelled": 1,
+        "shard_ms": 9,
+        "shard_hits": 10
+      }
+    }
+  ]
+}

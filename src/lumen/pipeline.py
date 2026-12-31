@@ -168,14 +168,35 @@ async def run_pipeline(query: str, *, top_k: int = 10, max_fetch: int = 30, verb
         if DEFAULT_INDEX_DIR.exists() and any(DEFAULT_INDEX_DIR.iterdir()):
             if _shard_searcher is None:
                 _shard_searcher = ShardSearcher(DEFAULT_INDEX_DIR)
+            # 只查与查询相关的分片：分片名（kubernetes/docker/react…）出现在查询或改写里才查
+            qtext = (query + " " + " ".join(rewrites)).lower()
+            all_ids = [s["meta"]["site_id"] for s in _shard_searcher.shards]
+            matched = [sid for sid in all_ids if sid in qtext or any(e.lower() in sid for e in (rs[0].entities if rs else []) if len(e) >= 4)]
             t_s = time.perf_counter()
-            for r, h in enumerate(_shard_searcher.search(" ".join(rewrites[:2]) or query, k=10)):
-                shard_hits.append(Candidate(url=h["url"], title=h["title"], snippet=h.get("text", "")[:300], source=f"docs:{h['shard']}", rank=r, text=h.get("text", "")))
+            if matched:
+                for r, h in enumerate(_shard_searcher.search(" ".join(rewrites[:2]) or query, k=10, shards=matched)):
+                    shard_hits.append(Candidate(url=h["url"], title=h["title"], snippet=h.get("text", "")[:300], source=f"docs:{h['shard']}", rank=r, text=h.get("text", "")))
             diag["shard_ms"] = round((time.perf_counter() - t_s) * 1000)
             diag["shard_hits"] = len(shard_hits)
+            diag["shards_matched"] = matched
     except Exception as e:  # noqa: BLE001
         diag["shard_error"] = f"{type(e).__name__}: {e}"[:80]
     cands = shard_hits + [c for c in cands if c.url not in {s.url for s in shard_hits}]
+
+    # ②c 导航型候选：实体 → GitHub homepage → 官网首页（分片只有深层页，没有官网首页）
+    t_n = time.perf_counter()
+    try:
+        from lumen.retrieve.nav import nav_candidates
+        entities = rs[0].entities if rs else []
+        nav = await nav_candidates(entities, limit=6)
+        if nav and verbose:
+            print(f"[nav {round((time.perf_counter()-t_n)*1000)}ms] {len(nav)} candidates: {[c.url for c in nav[:3]]}")
+        # 去重（与已有候选比）；导航候选放进融合池，靠 rank 靠前自然获得高分
+        seen = {c.url.split("#")[0] for c in cands}
+        cands = cands + [c for c in nav if c.url.split("#")[0] not in seen]
+        diag["nav_hits"] = len(nav)
+    except Exception as e:  # noqa: BLE001
+        diag["nav_error"] = f"{type(e).__name__}: {e}"[:80]
     timing["recall_ms"] = (time.perf_counter() - t1) * 1000
     if verbose:
         print(f"[recall {timing['recall_ms']:.0f}ms] ok={diag['sources_ok']} failed={diag['sources_failed']} → {len(cands)} candidates")
@@ -204,9 +225,29 @@ async def run_pipeline(query: str, *, top_k: int = 10, max_fetch: int = 30, verb
         d.vector = v
     vc = idx.vector(qv, k=30)
     fused = idx.fuse(bm, vc)
+
+    # 权威度加成（设计 §4.3.4 的 γ·authority，v0 只保留一条规则）：
+    #   - 导航官网（nav:homepage）：查询实体与其域名强匹配（react.dev ↔ react）→ +0.25
+    #   - 分片命中不加成：shard 过滤已保证只搜相关分片，RRF 分即相关性；
+    #     加 +0.15 会被上下文词误触发（如 "firecrawl self host docker compose" 里 docker 只是环境）
+    def _authority_boost(c: Candidate, url_lower: str) -> float:
+        if c.source == "nav:homepage":
+            host = url_lower.split("/")[2] if "//" in url_lower else ""
+            for e in (rs[0].entities if rs else []):
+                el = e.lower()
+                if len(el) >= 4 and el in host:
+                    return 0.25
+        return 0.0
+
+    boosted: list[tuple[int, float]] = []
+    for i, s in fused:
+        c = cands[i]
+        boosted.append((i, s + _authority_boost(c, c.url.lower())))
+
     timing["index_rerank_ms"] = (time.perf_counter() - t3) * 1000
 
-    results = [cands[i] for i, _ in fused[:top_k]]
+    boosted.sort(key=lambda x: -x[1])
+    results = [cands[i] for i, _ in boosted[:top_k]]
     timing["total_ms"] = (time.perf_counter() - t0) * 1000
     if verbose:
         print(f"[index+rerank {timing['index_rerank_ms']:.0f}ms] bm25={len(bm)} vec={len(vc)} fused={len(fused)}")

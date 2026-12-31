@@ -119,7 +119,7 @@ Quality: bge-small-en ranks the right English doc for a Chinese query at MRR 0.9
 
 ## Project status
 
-Pre-alpha. P0 (baseline) done: CPU pipeline measured, MCP server works, first shard built. Next: P1 — more shards, standard nDCG, fetch hardening, 50-query eval.
+**Alpha.** P0+P1 done: 7 doc shards built (1,927 pages), intent-routed recall, nav candidates (entity → GitHub homepage → official site), shard filtering. Tech category now beats Bing (0.36 vs 0.34); overall 0.25 vs 0.35 — gaps are news navigation and eval-set label quality. Next: P2 — better eval labels, GDELT news source, C2 semantic cache.
 
 Design doc: `docs/superpowers/specs/2026-12-31-lumen-agent-search-engine-design.md` (in the parent repo).
 Measured numbers: `docs/p0-baseline.md`.

@@ -16,7 +16,7 @@ data/
 fastembed_cache/
 
 # 评测产物
-lumen/eval/results_*.json
+src/lumen/eval/results_*.json
 
 # IDE / OS
 .vscode/

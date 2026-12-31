@@ -32,15 +32,32 @@ HERE = Path(__file__).resolve().parent
 DEFAULT_INDEX_DIR = Path(os.environ.get("LUMEN_DATA_DIR", HERE.parent.parent.parent.parent / "data")) / "site_index"
 USER_AGENT = "lumen/0.1 (open-source agent search; documentation shard builder)"
 
-# 已知文档站注册表（当次可达性 2026-12-31：✅ 可达 / ❌ 国内超时）
+# 已知文档站注册表（当次可达性 2027-01-01：✅ 可达 / ⚠️ 间歇 / ❌ 国内超时）
+# sitemap 路径以实测为准；很多站的 sitemap 不在根目录。
 SITES: dict[str, dict] = {
-    "react": {"name": "React", "root": "https://react.dev", "llms_txt": "https://react.dev/llms.txt", "lang": "en", "reachable": True},
+    # ---- 当次可达 ----
     "kubernetes": {"name": "Kubernetes", "root": "https://kubernetes.io", "sitemap": "https://kubernetes.io/sitemap.xml", "lang": "en", "reachable": True},
     "docker": {"name": "Docker Docs", "root": "https://docs.docker.com", "sitemap": "https://docs.docker.com/sitemap.xml", "lang": "en", "reachable": True},
-    "python": {"name": "Python 3 Docs", "root": "https://docs.python.org/3", "sitemap": "https://docs.python.org/3/sitemap.xml", "lang": "en", "reachable": False},
-    "sqlite": {"name": "SQLite", "root": "https://www.sqlite.org", "lang": "en", "reachable": False},
-    "node": {"name": "Node.js", "root": "https://nodejs.org/docs/latest", "sitemap": "https://nodejs.org/docs/latest/sitemap.xml", "lang": "en", "reachable": False},
+    "react": {"name": "React", "root": "https://react.dev", "llms_txt": "https://react.dev/llms.txt", "sitemap": "https://react.dev/sitemap.xml", "lang": "en", "reachable": True},
+    "nextjs": {"name": "Next.js", "root": "https://nextjs.org", "sitemap": "https://nextjs.org/sitemap.xml", "lang": "en", "reachable": True},
+    "vuejs": {"name": "Vue.js", "root": "https://vuejs.org", "sitemap": "https://vuejs.org/sitemap.xml", "lang": "en", "reachable": True},
+    "vite": {"name": "Vite", "root": "https://vite.dev", "sitemap": "https://vite.dev/sitemap.xml", "lang": "en", "reachable": True},
+    "django": {"name": "Django", "root": "https://docs.djangoproject.com", "sitemap": "https://docs.djangoproject.com/sitemap.xml", "lang": "en", "reachable": True},
+    "ansible": {"name": "Ansible", "root": "https://docs.ansible.com", "sitemap": "https://docs.ansible.com/sitemap.xml", "lang": "en", "reachable": True},
+    "mdn": {"name": "MDN Web Docs", "root": "https://developer.mozilla.org", "sitemap": "https://developer.mozilla.org/sitemap.xml", "lang": "en", "reachable": True},
+    "docsrs": {"name": "docs.rs (Rust)", "root": "https://docs.rs", "sitemap": "https://docs.rs/sitemap.xml", "lang": "en", "reachable": True},
+    "httpx": {"name": "HTTPX", "root": "https://www.python-httpx.org", "sitemap": "https://httpx.readthedocs.io/sitemap.xml", "lang": "en", "reachable": True},
+    # ---- 间歇 / 路径待确认 ----
     "postgres": {"name": "PostgreSQL", "root": "https://www.postgresql.org/docs", "sitemap": "https://www.postgresql.org/docs/sitemap.xml", "lang": "en", "reachable": False},
+    "python": {"name": "Python 3 Docs", "root": "https://docs.python.org/3", "lang": "en", "reachable": False},
+    # ---- 国内当次不可达（需在别处建好后拷贝） ----
+    "node": {"name": "Node.js", "root": "https://nodejs.org/docs/latest", "sitemap": "https://nodejs.org/docs/latest/sitemap.xml", "lang": "en", "reachable": False},
+    "sqlite": {"name": "SQLite", "root": "https://www.sqlite.org", "lang": "en", "reachable": False},
+    "fastapi": {"name": "FastAPI", "root": "https://fastapi.tiangolo.com", "sitemap": "https://fastapi.tiangolo.com/sitemap.xml", "lang": "en", "reachable": False},
+    "pydantic": {"name": "Pydantic", "root": "https://docs.pydantic.dev", "sitemap": "https://docs.pydantic.dev/sitemap.xml", "lang": "en", "reachable": False},
+    "sqlalchemy": {"name": "SQLAlchemy", "root": "https://docs.sqlalchemy.org", "sitemap": "https://docs.sqlalchemy.org/sitemap.xml", "lang": "en", "reachable": False},
+    "aiohttp": {"name": "aioHTTP", "root": "https://docs.aiohttp.org", "sitemap": "https://docs.aiohttp.org/sitemap.xml", "lang": "en", "reachable": False},
+    "redis": {"name": "Redis", "root": "https://redis.io", "sitemap": "https://redis.io/sitemap.xml", "lang": "en", "reachable": False},
 }
 
 
@@ -282,11 +299,14 @@ class ShardSearcher:
             vecs = np.load(d / "vectors.npy")
             self.shards.append({"meta": meta, "tantivy": idx, "vectors": vecs, "searcher": idx.searcher()})
 
-    def search(self, query: str, *, k: int = 10, bm25_k: int = 30, vec_k: int = 30) -> list[dict]:
+    def search(self, query: str, *, k: int = 10, bm25_k: int = 30, vec_k: int = 30, shards: list[str] | None = None) -> list[dict]:
+        """跨分片查询。`shards` 指定分片 id 列表（None = 全部）。
+        建议传入与查询实体匹配的分片，避免跨站噪声。"""
         qv = np.asarray(next(iter(self._embed([query]))), dtype=np.float32)
         qv = qv / (np.linalg.norm(qv) or 1)
+        use = self.shards if not shards else [s for s in self.shards if s["meta"]["site_id"] in shards] or self.shards
         all_bm, all_vec = [], []
-        for sh in self.shards:
+        for sh in use:
             meta, searcher, vecs = sh["meta"], sh["searcher"], sh["vectors"]
             pages = meta["pages"]
             # BM25
