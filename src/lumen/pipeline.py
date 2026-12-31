@@ -157,8 +157,8 @@ async def run_pipeline(query: str, *, top_k: int = 10, max_fetch: int = 30, verb
 
     # ② 召回（并发，首达即用，按意图路由）
     t1 = time.perf_counter()
-    from lumen.retrieve.sources import CrossrefSource, GitHubSource, HackerNewsSource, NpmSource
-    sources = [HackerNewsSource(), NpmSource(), GitHubSource(), CrossrefSource()]
+    from lumen.retrieve.sources import CrossrefSource, GdeltSource, GitHubSource, HackerNewsSource, NpmSource
+    sources = [HackerNewsSource(), NpmSource(), GitHubSource(), CrossrefSource(), GdeltSource()]
     cands, diag = await recall(query, rewrites, sources, intent=intent, per_source=8, deadline_s=4.0, min_sources=2)
 
     # ②b L1 文档站分片（本地，< 20 ms）：有索引就查，结果权重高于外部源
@@ -184,17 +184,22 @@ async def run_pipeline(query: str, *, top_k: int = 10, max_fetch: int = 30, verb
     cands = shard_hits + [c for c in cands if c.url not in {s.url for s in shard_hits}]
 
     # ②c 导航型候选：实体 → GitHub homepage → 官网首页（分片只有深层页，没有官网首页）
+    #    召回不足时（< 6 条）导航候选是主要补充；充足时也提供官网入口
     t_n = time.perf_counter()
     try:
-        from lumen.retrieve.nav import nav_candidates
+        from lumen.retrieve.nav import nav_candidates, official_site_candidates
         entities = rs[0].entities if rs else []
+        # 1) 策展映射（最高置信：pubmed → NCBI 这类 homepage 字段覆盖不到的）
+        official = official_site_candidates(entities)
+        # 2) GitHub homepage 导航
         nav = await nav_candidates(entities, limit=6)
-        if nav and verbose:
-            print(f"[nav {round((time.perf_counter()-t_n)*1000)}ms] {len(nav)} candidates: {[c.url for c in nav[:3]]}")
-        # 去重（与已有候选比）；导航候选放进融合池，靠 rank 靠前自然获得高分
+        nav_hits = official + nav
+        if nav_hits and verbose:
+            print(f"[nav {round((time.perf_counter()-t_n)*1000)}ms] {len(nav_hits)} candidates: {[c.url for c in nav_hits[:3]]}")
         seen = {c.url.split("#")[0] for c in cands}
-        cands = cands + [c for c in nav if c.url.split("#")[0] not in seen]
-        diag["nav_hits"] = len(nav)
+        cands = cands + [c for c in nav_hits if c.url.split("#")[0] not in seen]
+        diag["nav_hits"] = len(nav_hits)
+        diag["official_hits"] = len(official)
     except Exception as e:  # noqa: BLE001
         diag["nav_error"] = f"{type(e).__name__}: {e}"[:80]
     timing["recall_ms"] = (time.perf_counter() - t1) * 1000
@@ -231,6 +236,8 @@ async def run_pipeline(query: str, *, top_k: int = 10, max_fetch: int = 30, verb
     #   - 分片命中不加成：shard 过滤已保证只搜相关分片，RRF 分即相关性；
     #     加 +0.15 会被上下文词误触发（如 "firecrawl self host docker compose" 里 docker 只是环境）
     def _authority_boost(c: Candidate, url_lower: str) -> float:
+        if c.source == "nav:official":
+            return 0.35  # 策展映射：直接命中（pubmed → NCBI 这类）
         if c.source == "nav:homepage":
             host = url_lower.split("/")[2] if "//" in url_lower else ""
             for e in (rs[0].entities if rs else []):

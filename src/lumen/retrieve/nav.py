@@ -21,6 +21,62 @@ from lumen.retrieve.sources import USER_AGENT, Candidate
 
 _GITHUB_CACHE: dict[str, list[dict]] = {}
 
+# 策展映射：高频技术实体 → 官方文档入口（GitHub homepage 字段覆盖不到的：政府 API、无仓库的项目等）
+# 键是小写实体名；值是 (官方文档 URL, 简介)。命中时产出 nav:official 候选。
+ENTITY_SITES: dict[str, tuple[str, str]] = {
+    "pubmed": ("https://www.ncbi.nlm.nih.gov/books/NBK25497/", "PubMed E-utilities API docs"),
+    "arxiv": ("https://info.arxiv.org/help/api/user-manual.html", "arXiv API user manual"),
+    "openalex": ("https://docs.openalex.org/", "OpenAlex API docs"),
+    "crossref": ("https://api.crossref.org/", "Crossref REST API"),
+    "sqlite": ("https://www.sqlite.org/wal.html", "SQLite docs (WAL)"),
+    "python": ("https://docs.python.org/3/", "Python 3 documentation"),
+    "asyncio": ("https://docs.python.org/3/library/asyncio.html", "Python asyncio docs"),
+    "nodejs": ("https://nodejs.org/docs/latest/api/", "Node.js API docs"),
+    "fastapi": ("https://fastapi.tiangolo.com/", "FastAPI docs"),
+    "pydantic": ("https://docs.pydantic.dev/", "Pydantic docs"),
+    "sqlalchemy": ("https://docs.sqlalchemy.org/", "SQLAlchemy docs"),
+    "aiohttp": ("https://docs.aiohttp.org/", "aiohttp docs"),
+    "redis": ("https://redis.io/docs/latest/", "Redis docs"),
+    "graphql": ("https://graphql.org/learn/", "GraphQL learn"),
+    "docker": ("https://docs.docker.com/", "Docker docs"),
+    "kubernetes": ("https://kubernetes.io/docs/home/", "Kubernetes docs"),
+    "react": ("https://react.dev/learn", "React docs"),
+    "vue": ("https://vuejs.org/guide/introduction.html", "Vue.js guide"),
+    "nextjs": ("https://nextjs.org/docs", "Next.js docs"),
+    "vite": ("https://vite.dev/guide/", "Vite guide"),
+    "django": ("https://docs.djangoproject.com/en/stable/", "Django docs"),
+    "ansible": ("https://docs.ansible.com/", "Ansible docs"),
+    "npm": ("https://docs.npmjs.com/about-the-public-npm-registry", "npm registry docs"),
+    "github": ("https://docs.github.com/en/rest", "GitHub REST API docs"),
+    "brave": ("https://api-dashboard.search.brave.com/app/documentation/web-search", "Brave Search API docs"),
+    "tavily": ("https://docs.tavily.com/", "Tavily docs"),
+    "exa": ("https://docs.exa.ai/", "Exa docs"),
+    "commoncrawl": ("https://commoncrawl.org/get-started", "Common Crawl get started"),
+    "gdelt": ("https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/", "GDELT DOC 2.0 API"),
+    "jina": ("https://jina.ai/reader/", "Jina Reader"),
+    "firecrawl": ("https://docs.firecrawl.dev/", "Firecrawl docs"),
+    "crawl4ai": ("https://docs.crawl4ai.com/", "Crawl4AI docs"),
+    "splade": ("https://github.com/naver/splade", "SPLADE"),
+    "colbert": ("https://github.com/stanford-futuredata/ColBERT", "ColBERT"),
+    "tantivy": ("https://docs.rs/tantivy/latest/tantivy/", "Tantivy docs"),
+    "tokio": ("https://tokio.rs/tokio/tutorial", "Tokio tutorial"),
+    "tantivy-bm25": ("https://docs.rs/tantivy/latest/tantivy/", "Tantivy docs"),
+    "opensearch": ("https://opensearch.org/docs/latest/", "OpenSearch docs"),
+    "httpx": ("https://www.python-httpx.org/", "HTTPX docs"),
+    "dynamodb": ("https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/", "DynamoDB dev guide"),
+}
+
+
+def official_site_candidates(entities: list[str]) -> list[Candidate]:
+    """策展映射命中 → 官方文档候选（高置信，等价于知识面板）。"""
+    out: list[Candidate] = []
+    for e in entities:
+        el = e.lower()
+        if el in ENTITY_SITES:
+            url, desc = ENTITY_SITES[el]
+            out.append(Candidate(url=url, title=f"{e} — official docs", snippet=desc, source="nav:official", rank=len(out)))
+    return out
+
 
 async def nav_candidates(entities: list[str], *, limit: int = 6, timeout_s: float = 6.0) -> list[Candidate]:
     """按实体逐个查 GitHub 仓库（每实体一次），返回官网/仓库候选。

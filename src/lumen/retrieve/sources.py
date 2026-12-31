@@ -156,6 +156,31 @@ class CrossrefSource(HttpSource):
         return out
 
 
+class GdeltSource(HttpSource):
+    """GDELT DOC 2.0：全球新闻标题+URL，15 分钟粒度，官方 5 秒 1 次。covers news。
+    只回最近的文章（按日期降序是默认），适合"最新/融资/发布"类查询。"""
+    name = "gdelt"
+    requires_scraping = False   # 标题+URL 就是结果
+    cacheable = True
+    covers = {"news"}
+    timeout_s = 8.0
+
+    async def search(self, query: str, rewrites: list[str], limit: int) -> list[Candidate]:
+        # GDELT 是关键词引擎，用最短改写；多词用引号会过严，空格 AND
+        q = (rewrites[0] if rewrites else query).split()
+        q = " ".join(q[:4])
+        params = {"query": f"{q} sourcelang:english", "mode": "ArtList", "maxrecords": limit,
+                  "format": "json", "sort": "DateDesc"}
+        async with httpx.AsyncClient(headers={"User-Agent": USER_AGENT}, timeout=self.timeout_s) as c:
+            d = await self.fetch_json(c, "https://api.gdeltproject.org/api/v2/doc/doc", params)
+        out = []
+        for i, a in enumerate(d.get("articles", [])):
+            out.append(Candidate(url=a.get("url", ""), title=a.get("title", ""),
+                                 snippet=f"{a.get('domain', '')} · {a.get('seendate', '')}", source="gdelt", rank=i,
+                                 extra={"domain": a.get("domain"), "seen": a.get("seendate"), "lang": a.get("language")}))
+        return out
+
+
 class GitHubSource(HttpSource):
     """GitHub repo search：无 key 10/min。covers tech/code。"""
     name = "github"

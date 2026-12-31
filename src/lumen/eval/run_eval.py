@@ -19,51 +19,7 @@ from urllib.parse import unquote
 
 HERE = Path(__file__).resolve().parent
 
-
-# ---------------- 评分 ----------------
-
-def _norm_url(u: str) -> str:
-    u = unquote(u.strip().lower())
-    u = re.sub(r"^https?://(www\.)?", "", u)
-    u = re.sub(r"[#?].*$", "", u)
-    return u.rstrip("/")
-
-
-def _host(u: str) -> str:
-    return _norm_url(u).split("/")[0]
-
-
-def relevance(result_url: str, ideal_urls: list[str]) -> int:
-    """3 = 精确 URL / 前缀匹配；2 = 同域名；0 = 无关。"""
-    r = _norm_url(result_url)
-    for iu in ideal_urls:
-        ideal = _norm_url(iu)
-        if r == ideal or r.startswith(ideal) or ideal.startswith(r and r + "/"):
-            return 3
-    for iu in ideal_urls:
-        if _host(iu) == _host(r):
-            return 2
-    return 0
-
-
-def ndcg_at_k(results: list[str], ideal: list[str], k: int = 10) -> float:
-    """nDCG@k。gain = relevance（0/2/3），discount = 1/log2(rank+1)。
-    IDCG：理想情况下 len(ideal) 个结果全在最前面，每个 gain=3。"""
-    dcg = sum(relevance(u, ideal) / math.log2(i + 2) for i, u in enumerate(results[:k]))
-    idcg = sum(3 / math.log2(i + 2) for i in range(min(len(ideal), k)))
-    return min(1.0, dcg / idcg) if idcg > 0 else 0.0
-
-
-def mrr(results: list[str], ideal: list[str], k: int = 10) -> float:
-    for i, u in enumerate(results[:k]):
-        if relevance(u, ideal) >= 2:
-            return 1.0 / (i + 1)
-    return 0.0
-
-
-def recall_at_k(results: list[str], ideal: list[str], k: int = 10) -> float:
-    hit = sum(1 for u in results[:k] if relevance(u, ideal) >= 2)
-    return min(1.0, hit / max(1, len(ideal)))
+from lumen.eval.scoring import mrr, ndcg_at_k, recall_at_k  # noqa: E402
 
 
 # ---------------- Bing 基线 ----------------
@@ -103,11 +59,13 @@ async def main() -> None:
         lumen_urls = [c.url for c in res.results]
         l_ms = (time.perf_counter() - t0) * 1000
         b_urls = [] if args.no_bing else bing_search(q)
+        rel = qd.get("relevant")
         row = {
             "id": qd["id"], "category": cat, "query": q,
-            "lumen_ndcg10": ndcg_at_k(lumen_urls, ideal), "lumen_mrr": mrr(lumen_urls, ideal), "lumen_recall10": recall_at_k(lumen_urls, ideal),
-            "bing_ndcg10": ndcg_at_k(b_urls, ideal), "bing_mrr": mrr(b_urls, ideal), "bing_recall10": recall_at_k(b_urls, ideal),
+            "lumen_ndcg10": ndcg_at_k(lumen_urls, ideal, 10, rel), "lumen_mrr": mrr(lumen_urls, ideal, 10, rel), "lumen_recall10": recall_at_k(lumen_urls, ideal, 10, rel),
+            "bing_ndcg10": ndcg_at_k(b_urls, ideal, 10, rel), "bing_mrr": mrr(b_urls, ideal, 10, rel), "bing_recall10": recall_at_k(b_urls, ideal, 10, rel),
             "lumen_ms": round(l_ms), "lumen_total_ms": round(res.timing.get("total_ms", 0)),
+            "lumen_top10": lumen_urls, "bing_top10": b_urls,
             "lumen_top3": [f"{u[:60]}" for u in lumen_urls[:3]],
             "bing_top3": [f"{u[:60]}" for u in b_urls[:3]],
             "lumen_timing": {k: round(v) for k, v in res.timing.items()},

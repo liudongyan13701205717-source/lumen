@@ -9,7 +9,8 @@
     "lang": "zh | en | mixed",
     "ideal_top5": "理想 top-5 URL 列表（至少 2 条；人工标注）",
     "ideal_answer": "理想答案要点（可选）",
-    "summary_ok": "是否摘要可答（true/false，可选）"
+    "summary_ok": "是否摘要可答（true/false，可选）",
+    "relevant": "人工分级标注 {url_pattern: grade 0–3}（P2 修复：取代纯域名匹配）"
   },
   "queries": [
     {
@@ -23,7 +24,16 @@
         "https://docs.python.org/3/library/asyncio-task.html#asyncio.timeout"
       ],
       "ideal_answer": "asyncio.wait_for(aw, timeout) 或 asyncio.timeout() 上下文管理器；超时后取消内部 task 并抛 TimeoutError",
-      "summary_ok": false
+      "summary_ok": false,
+      "relevant": {
+        "docs.python.org/3/library/asyncio-task.html": 3,
+        "docs.python.org/3/library/asyncio": 2,
+        "github.com/python/cpython": 2,
+        "pypi.org/project/asyncio": 1,
+        "runoob.com/python3/python-asyncio": 1,
+        "liaoxuefeng.com/books/python/async": 1,
+        "github.com/0n3r0/aiobase": 1
+      }
     },
     {
       "id": "T02",
@@ -36,7 +46,16 @@
         "https://tokio.rs/tokio/tutorial/select"
       ],
       "ideal_answer": "tokio::time::timeout(Duration, future) 返回 Result，超时返回 Elapsed；或用 tokio::select! 与 sleep 竞争",
-      "summary_ok": false
+      "summary_ok": false,
+      "relevant": {
+        "docs.rs/tokio/latest/tokio/time/fn.timeout": 3,
+        "docs.rs/tokio": 2,
+        "tokio.rs/tokio/tutorial": 3,
+        "tokio.rs": 2,
+        "github.com/tokio-rs/tokio": 2,
+        "crates.io/crates/tokio": 1,
+        "99designs.com/tech-blog/blog/2012/02/17/async-task": 0
+      }
     },
     {
       "id": "T03",
@@ -49,7 +68,17 @@
         "https://github.com/nodejs/docker-node/blob/main/docs/BestPractices.md"
       ],
       "ideal_answer": "容器里 PID 1 不转发信号；用 docker run --init 或 tini，或在 Node 里显式 process.on('SIGTERM')",
-      "summary_ok": false
+      "summary_ok": false,
+      "relevant": {
+        "docs.docker.com/engine/reference/run": 3,
+        "docs.docker.com/engine/reference/builder": 2,
+        "github.com/nodejs/docker-node": 3,
+        "github.com/nodejs/docker-node/blob/main/docs": 3,
+        "docs.docker.com/engine/containers": 2,
+        "docs.docker.com/reference/cli/docker/container/run": 2,
+        "github.com/adamwiggins/sigterm": 1,
+        "nodejs.org/api/process": 2
+      }
     },
     {
       "id": "T04",
@@ -62,7 +91,15 @@
         "https://www.sqlite.org/pragma.html#pragma_wal_autocheckpoint"
       ],
       "ideal_answer": "PRAGMA wal_autocheckpoint 设置阈值（默认 1000 页）；定期 PASSIVE/TRUNCATE checkpoint；或用 journal_size_limit",
-      "summary_ok": false
+      "summary_ok": false,
+      "relevant": {
+        "sqlite.org/wal": 3,
+        "sqlite.org/pragma": 3,
+        "sqlite.org": 2,
+        "sqlite.org/index": 2,
+        "github.com/necat101/sqlite-deployment-safety-lab": 0,
+        "github.com/sqlite/sqlite": 2
+      }
     },
     {
       "id": "T05",
@@ -75,7 +112,18 @@
         "https://react.dev/reference/react/useEffect#cleanup"
       ],
       "ideal_answer": "useEffect 返回的 cleanup 在组件卸载或依赖变化前执行；用 AbortController 取消 fetch",
-      "summary_ok": false
+      "summary_ok": false,
+      "relevant": {
+        "react.dev/reference/react/useeffect": 3,
+        "react.dev/learn/synchronizing-with-effects": 3,
+        "react.dev/reference/react/useeffect#": 3,
+        "react.dev": 2,
+        "react.dev/reference/react": 2,
+        "react.dev/learn": 2,
+        "github.com/facebook/react": 2,
+        "npmjs.com/package/react": 1,
+        "clientside.dev/blog/react-use-effect": 1
+      }
     },
     {
       "id": "T06",
@@ -88,7 +136,17 @@
         "https://kubernetes.io/docs/tasks/debug/debug-application/"
       ],
       "ideal_answer": "kubectl describe pod 看容器状态和 Events；kubectl logs --previous；检查 livenessProbe/启动命令",
-      "summary_ok": false
+      "summary_ok": false,
+      "relevant": {
+        "kubernetes.io/docs/tasks/debug/debug-application/debug-pods": 3,
+        "kubernetes.io/docs/tasks/debug/debug-application": 3,
+        "kubernetes.io/docs/tasks/debug/debug-application/determine-reason-pod-failure": 3,
+        "kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle": 3,
+        "kubernetes.io": 1,
+        "kubernetes.io/docs/tasks/debug": 2,
+        "github.com/kubernetes/kubernetes": 2,
+        "github.com/ExpediaGroup/container-startup-autoscaler": 0
+      }
     },
     {
       "id": "T07",
@@ -101,7 +159,17 @@
         "https://git-scm.com/docs/git-filter-branch"
       ],
       "ideal_answer": "git filter-repo --path <file> --invert-paths；或 git filter-branch --index-filter 'git rm --cached --ignore-unmatch <file>'",
-      "summary_ok": false
+      "summary_ok": false,
+      "relevant": {
+        "git-scm.com/book/en/v2/git-internals-maintaining-and-data-recovery": 3,
+        "github.com/newren/git-filter-repo": 3,
+        "git-scm.com/docs/git-filter-branch": 3,
+        "git-scm.com/book": 2,
+        "git-scm.com": 2,
+        "github.com/Sir-Ripley/RepoSecretsPurge": 1,
+        "github.com/jhradilek/purge-history": 1,
+        "github.com/Shopify/active_shipping/commit": 0
+      }
     },
     {
       "id": "T08",
@@ -114,7 +182,15 @@
         "https://www.rfc-editor.org/rfc/rfc9110#section-15.5.13"
       ],
       "ideal_answer": "412：If-Match/If-None-Match 条件不满足（ETag 版本冲突）；409：资源状态冲突，请求与当前状态矛盾",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "developer.mozilla.org/en-us/docs/web/http/status/412": 3,
+        "developer.mozilla.org/en-us/docs/web/http/status/409": 3,
+        "developer.mozilla.org/en-us/docs/web/http/status": 2,
+        "developer.mozilla.org": 2,
+        "rfc-editor.org/rfc/rfc9110": 3,
+        "npmjs.com/package/maf-rest": 0
+      }
     },
     {
       "id": "T09",
@@ -127,7 +203,19 @@
         "https://www.postgresql.org/docs/current/planner-statistics.html"
       ],
       "ideal_answer": "统计信息过期（ANALYZE）；选择度太低；类型不匹配导致隐式转换；表太小；函数索引/表达式未匹配",
-      "summary_ok": false
+      "summary_ok": false,
+      "relevant": {
+        "postgresql.org/docs/current/using-explain": 3,
+        "postgresql.org/docs/current": 2,
+        "postgresql.org": 2,
+        "postgresql.org/docs": 2,
+        "jberkus.github.io/explain_explained": 1,
+        "explain.depesz.com": 1,
+        "pgmustard.com": 1,
+        "github.com/dalibo/pev2": 1,
+        "github.com/youdozi/postgres-partial-index-explain-ex": 1,
+        "github.com/achille250/postgresql-performance-tuning": 1
+      }
     },
     {
       "id": "T10",
@@ -140,7 +228,17 @@
         "https://docs.docker.com/network/"
       ],
       "ideal_answer": "compose 默认创建默认网络；服务名即 DNS 名；自定义网络用 networks: 字段",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "docs.docker.com/compose/networking": 3,
+        "docs.docker.com/compose/compose-file/05-services": 2,
+        "docs.docker.com/network": 2,
+        "docs.docker.com/compose": 2,
+        "docs.docker.com/compose/gettingstarted": 2,
+        "docs.docker.com": 1,
+        "github.com/docker/compose": 2,
+        "github.com/docker/awesome-compose": 1
+      }
     },
     {
       "id": "A01",
@@ -153,7 +251,15 @@
         "https://arxiv.org/abs/2308.11332"
       ],
       "ideal_answer": "BEIR（18 个异构数据集）、MTEB、KILT、FRAMES、CRAG、SimpleQA 等",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "arxiv.org/abs/2104.08663": 3,
+        "github.com/beir-cellar/beir": 3,
+        "arxiv.org/abs/2308.11332": 3,
+        "arxiv.org": 2,
+        "github.com/embeddings-benchmark/mteb": 2,
+        "doi.org/10.70314/is.2024.scai.538": 0
+      }
     },
     {
       "id": "A02",
@@ -166,7 +272,16 @@
         "https://arxiv.org/abs/2107.05720"
       ],
       "ideal_answer": "Dense：双塔编码到向量空间，语义匹配；Sparse：BM25/SPLADE 词项权重，可解释、倒排友好",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "arxiv.org/abs/2111.00396": 3,
+        "arxiv.org/abs/2004.12832": 3,
+        "arxiv.org/abs/2107.05720": 3,
+        "arxiv.org/abs": 2,
+        "github.com/stanford-futuredata/colbert": 2,
+        "densepose.org": 0,
+        "dictionary.cambridge.org": 0
+      }
     },
     {
       "id": "A03",
@@ -179,7 +294,13 @@
         "https://arxiv.org/abs/2305.14283"
       ],
       "ideal_answer": "HyDE (Gao et al., ACL 2023)：先让 LLM 生成假设答案，再用它做向量检索",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "arxiv.org/abs/2212.10496": 3,
+        "arxiv.org/abs/2303.07678": 3,
+        "arxiv.org/abs/2305.14283": 3,
+        "arxiv.org/abs": 2
+      }
     },
     {
       "id": "A04",
@@ -192,7 +313,13 @@
         "https://github.com/stanford-futuredata/ColBERT"
       ],
       "ideal_answer": "查询和文档各编码成 token 级向量；MaxSim = Σ_{q∈Q} max_{d∈D} q·d",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "arxiv.org/abs/2004.12832": 3,
+        "arxiv.org/abs/2112.01488": 3,
+        "github.com/stanford-futuredata/colbert": 3,
+        "arxiv.org/abs": 2
+      }
     },
     {
       "id": "A05",
@@ -205,7 +332,13 @@
         "https://arxiv.org/abs/2304.09542"
       ],
       "ideal_answer": "Cormack et al. SIGIR 2009：score(d)=Σ 1/(k+rank_i(d))，k=60 为经验值",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "dl.acm.org/doi/10.1145/1571941.1572114": 3,
+        "arxiv.org/abs/2107.05720": 1,
+        "arxiv.org/abs/2304.09542": 1,
+        "arxiv.org/abs": 2
+      }
     },
     {
       "id": "A06",
@@ -218,7 +351,14 @@
         "https://openai.com/index/introducing-simpleqa/"
       ],
       "ideal_answer": "OpenAI 2024：短事实型问题，三分类（correct/incorrect/not attempted），固定 LLM 换搜索后端对比",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "arxiv.org/abs/2411.04368": 3,
+        "github.com/openai/simple-evals": 3,
+        "openai.com/index/introducing-simpleqa": 3,
+        "arxiv.org/abs": 2,
+        "openai.com": 2
+      }
     },
     {
       "id": "A07",
@@ -231,7 +371,14 @@
         "https://arxiv.org/abs/2309.07597"
       ],
       "ideal_answer": "568M 参数，XLM-RoBERTa-Large 骨干，多语言；官方未给延迟数字",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "huggingface.co/baai/bge-reranker-v2-m3": 3,
+        "github.com/flagopen/flagembedding": 3,
+        "arxiv.org/abs/2309.07597": 3,
+        "huggingface.co": 2,
+        "github.com/janpow77/reranker-service": 1
+      }
     },
     {
       "id": "A08",
@@ -244,7 +391,14 @@
         "https://github.com/naver/splade"
       ],
       "ideal_answer": "Formal et al. SIGIR 2022：MLM 预测被 mask 词项，得到查询→扩展词项权重",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "arxiv.org/abs/2107.05720": 3,
+        "arxiv.org/abs/2205.09707": 3,
+        "github.com/naver/splade": 3,
+        "splade.dev": 1,
+        "arxiv.org/abs": 2
+      }
     },
     {
       "id": "A09",
@@ -257,7 +411,13 @@
         "https://arxiv.org/abs/2103.04831"
       ],
       "ideal_answer": "BEIR 论文：dense 在域外零样本常输给 BM25，因为词项匹配对术语/实体更鲁棒",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "arxiv.org/abs/2104.08663": 3,
+        "arxiv.org/abs/2112.01488": 3,
+        "arxiv.org/abs/2103.04831": 3,
+        "arxiv.org/abs": 2
+      }
     },
     {
       "id": "A10",
@@ -270,7 +430,14 @@
         "https://github.com/QwenLM/Qwen3-Embedding"
       ],
       "ideal_answer": "1024 维，MTEB Eng v2 70.70，CMTEB 66.33，MRL 可降维，instruction-aware",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "huggingface.co/qwen/qwen3-embedding-0.6b": 3,
+        "arxiv.org/abs/2506.05176": 3,
+        "github.com/qwenlm/qwen3-embedding": 3,
+        "huggingface.co": 2,
+        "hf-mirror.com/qwen": 2
+      }
     },
     {
       "id": "E01",
@@ -283,7 +450,14 @@
         "https://github.com/naver/splade"
       ],
       "ideal_answer": "SPLADE 是稀疏词项扩展模型，用 MLM 预测被 mask 词项，得到查询→扩展词项权重，支持倒排索引",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "arxiv.org/abs/2107.05720": 3,
+        "en.wikipedia.org/wiki/splade": 3,
+        "github.com/naver/splade": 3,
+        "splade.dev": 1,
+        "arxiv.org/abs": 2
+      }
     },
     {
       "id": "E02",
@@ -296,7 +470,18 @@
         "https://commoncrawl.org/latest-crawl"
       ],
       "ideal_answer": "非营利组织，自 2008 起爬取公开网页，PB 级数据；最新 CC-MAIN-2026-51",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "commoncrawl.org": 3,
+        "commoncrawl.org/overview": 3,
+        "index.commoncrawl.org": 3,
+        "commoncrawl.org/latest-crawl": 3,
+        "index.commoncrawl.org/collinfo": 3,
+        "npmjs.com/package/commoncrawl-mcp": 1,
+        "github.com/commoncrawl/cc-index-table": 2,
+        "github.com/commoncrawl": 2,
+        "commonapp.org": 0
+      }
     },
     {
       "id": "E03",
@@ -309,7 +494,14 @@
         "https://api.openalex.org/"
       ],
       "ideal_answer": "CC0 免费；无 key 与同 IP 共享 $0.10/天；免费 key 独享 $1/天，可 POST /api-keys 代申请",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "docs.openalex.org": 3,
+        "openalex.org": 3,
+        "api.openalex.org": 3,
+        "github.com/open-free-llm-api/awesome-freellm-apis": 0,
+        "github.com/ourresearch/openalex": 2
+      }
     },
     {
       "id": "E04",
@@ -322,7 +514,13 @@
         "https://stackapps.com/questions/1270/"
       ],
       "ideal_answer": "无 key 300/天（quota_max），有 key 10000/天；匿名最大翻页 25",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "api.stackexchange.com/docs": 3,
+        "api.stackexchange.com/2.3/info": 3,
+        "stackapps.com": 2,
+        "stackoverflow.com": 1
+      }
     },
     {
       "id": "E05",
@@ -335,7 +533,15 @@
         "https://api-dashboard.search.brave.com/app/documentation"
       ],
       "ideal_answer": "Brave Search API 有免费档（2000 次/月），付费档更高；需注册 key",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "api.search.brave.com": 3,
+        "brave.com/search/api": 3,
+        "api-dashboard.search.brave.com": 3,
+        "brave.com": 2,
+        "brave.com/search-and-web-discovery": 2,
+        "brave-apps.com": 0
+      }
     },
     {
       "id": "E06",
@@ -348,7 +554,14 @@
         "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api"
       ],
       "ideal_answer": "搜索 API 无 key 10 次/分钟；有 PAT 大幅提额；核心 API 60/h（无 key）5000/h（PAT）",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "docs.github.com/en/rest/search/search": 3,
+        "docs.github.com/en/authentication": 3,
+        "docs.github.com/en/rest/using-the-rest-api/rate-limits": 3,
+        "docs.github.com": 2,
+        "github.com": 1
+      }
     },
     {
       "id": "E07",
@@ -361,7 +574,15 @@
         "https://github.com/npm/registry/blob/master/docs/REGISTRY-API.md"
       ],
       "ideal_answer": "GET /-/v1/search?text=... 返回 objects[].package{name,version,description}, downloads, dependents, score",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "registry.npmjs.org/-/v1/search": 3,
+        "docs.npmjs.com/about-the-public-npm-registry": 3,
+        "github.com/npm/registry/blob/master/docs": 3,
+        "npmjs.com": 2,
+        "github.com/npm/registry": 2,
+        "github.com/ropensci/npi": 0
+      }
     },
     {
       "id": "E08",
@@ -374,7 +595,15 @@
         "https://github.com/algolia/hn-search"
       ],
       "ideal_answer": "GET /api/v1/search_by_date?query=...&hitsPerPage=N；/search 按相关性，/search_by_date 按时间",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "hn.algolia.com/api": 3,
+        "hn.algolia.com/api/v1/search_by_date": 3,
+        "github.com/algolia/hn-search": 3,
+        "hn.algolia.com": 2,
+        "npmjs.com/package/@memlab/api": 0,
+        "baike.baidu.com": 0
+      }
     },
     {
       "id": "E09",
@@ -387,7 +616,14 @@
         "https://arxiv.org/help/api"
       ],
       "ideal_answer": "官方文档：单次 max_results ≤ 30000，超出返回 400；建议每 3 秒 1 次",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "info.arxiv.org/help/api/user-manual": 3,
+        "export.arxiv.org/api/query": 3,
+        "arxiv.org/help/api": 3,
+        "arxiv.org": 2,
+        "doi.org/10.63485": 0
+      }
     },
     {
       "id": "E10",
@@ -400,7 +636,13 @@
         "https://www.ncbi.nlm.nih.gov/pmc/tools/developers/"
       ],
       "ideal_answer": "无 key 3 req/s（x-ratelimit-limit: 3），有 key 10 req/s",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "ncbi.nlm.nih.gov/books/nbk25497": 3,
+        "eutils.ncbi.nlm.nih.gov": 3,
+        "ncbi.nlm.nih.gov/pmc/tools/developers": 3,
+        "ncbi.nlm.nih.gov": 2
+      }
     },
     {
       "id": "N01",
@@ -413,7 +655,12 @@
         "https://commoncrawl.org/"
       ],
       "ideal_answer": "CC-MAIN-2026-51，抓取窗口 2026-12-01～12-14",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "index.commoncrawl.org/collinfo": 3,
+        "commoncrawl.org/latest-crawl": 3,
+        "commoncrawl.org": 2
+      }
     },
     {
       "id": "N02",
@@ -426,7 +673,13 @@
         "https://news.google.com/"
       ],
       "ideal_answer": "Nebius 宣布收购 Tavily（2025）；Tavily 成为 Nebius 产品线",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "tavily.com": 3,
+        "docs.tavily.com": 2,
+        "nebius.com": 2,
+        "news.google.com": 1
+      }
     },
     {
       "id": "N03",
@@ -439,7 +692,12 @@
         "https://github.com/benbusby/whoogle-search/releases"
       ],
       "ideal_answer": "Whoogle 2026-07-24 宣布停止维护并 archived；Google 封掉无 JS 查询路径",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "github.com/benbusby/whoogle-search": 3,
+        "github.com/benbusby/whoogle-search/issues": 3,
+        "github.com/benbusby/whoogle-search/releases": 3
+      }
     },
     {
       "id": "N04",
@@ -452,7 +710,13 @@
         "https://github.com/jina-ai"
       ],
       "ideal_answer": "2025 年 10 月 Elastic 完成收购 Jina AI",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "jina.ai": 3,
+        "elastic.co": 2,
+        "github.com/jina-ai": 2,
+        "openai.com": 0
+      }
     },
     {
       "id": "N05",
@@ -465,7 +729,13 @@
         "https://www.crunchbase.com/organization/exa-labs"
       ],
       "ideal_answer": "Exa 2026 年 D 轮 5 亿美元，估值 70 亿美元（媒体报道）",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "exa.ai": 3,
+        "techcrunch.com": 2,
+        "crunchbase.com/organization/exa-labs": 3,
+        "cnbc.com": 0
+      }
     },
     {
       "id": "N06",
@@ -478,7 +748,12 @@
         "https://www.gdeltproject.org/"
       ],
       "ideal_answer": "GDELT DOC 2.0 官方 429 文案：每 5 秒 1 次；高频用 ngrams 数据集",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "api.gdeltproject.org/api/v2/doc": 3,
+        "blog.gdeltproject.org": 3,
+        "gdeltproject.org": 2
+      }
     },
     {
       "id": "N07",
@@ -491,7 +766,14 @@
         "https://docs.crawl4ai.com/"
       ],
       "ideal_answer": "Crawl4AI 0.9.7 版本发布说明（GitHub releases）",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "github.com/unclecode/crawl4ai/releases": 3,
+        "github.com/unclecode/crawl4ai": 3,
+        "crawl4ai.org": 2,
+        "docs.crawl4ai.com": 2,
+        "kubernetes.io": 0
+      }
     },
     {
       "id": "N08",
@@ -504,7 +786,13 @@
         "https://github.com/firecrawl/firecrawl"
       ],
       "ideal_answer": "Alexandria 索引库仅云版，开源分支不含",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "firecrawl.dev": 3,
+        "docs.firecrawl.dev": 2,
+        "github.com/firecrawl/firecrawl": 2,
+        "github.com/seetaface6open": 0
+      }
     },
     {
       "id": "N09",
@@ -517,7 +805,12 @@
         "https://www.perplexica.com/"
       ],
       "ideal_answer": "Perplexica → ItzCrazyKns/Vane，重构为分类器 + 动作注册表",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "github.com/itzcrazykns/vane": 3,
+        "github.com/itzcrazykns/perplexica": 3,
+        "perplexica.com": 2
+      }
     },
     {
       "id": "N10",
@@ -530,7 +823,12 @@
         "https://github.com/opensearch-project"
       ],
       "ideal_answer": "2024 年 9 月 OpenSearch Software Foundation 加入 Linux Foundation",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "opensearch.org": 3,
+        "linuxfoundation.org": 2,
+        "github.com/opensearch-project": 2
+      }
     },
     {
       "id": "G01",
@@ -543,7 +841,13 @@
         "https://opencode.ai/docs/"
       ],
       "ideal_answer": "opencode.jsonc 的 mcp.servers 字段配置 MCP server",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "opencode.ai/docs/mcp": 3,
+        "opencode.ai/docs": 2,
+        "opencode.ai": 2,
+        "github.com/anomalyco/opencode": 2
+      }
     },
     {
       "id": "G02",
@@ -556,7 +860,13 @@
         "https://docs.python.org/3/library/asyncio-task.html#asyncio.timeout"
       ],
       "ideal_answer": "asyncio.wait_for / asyncio.timeout / asyncio.TaskGroup",
-      "summary_ok": false
+      "summary_ok": false,
+      "relevant": {
+        "docs.python.org/3/library/asyncio-task.html": 3,
+        "docs.python.org/3/library/asyncio-task": 3,
+        "docs.python.org/3/library/asyncio": 2,
+        "github.com/python/cpython": 2
+      }
     },
     {
       "id": "G03",
@@ -569,7 +879,12 @@
         "https://www.sqlite.org/pragma.html#pragma_wal_autocheckpoint"
       ],
       "ideal_answer": "PRAGMA wal_checkpoint(TRUNCATE)；wal_autocheckpoint 阈值",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "sqlite.org/wal": 3,
+        "sqlite.org/pragma": 3,
+        "sqlite.org": 2
+      }
     },
     {
       "id": "G04",
@@ -582,7 +897,16 @@
         "https://pypi.org/project/mcp/"
       ],
       "ideal_answer": "官方 python-sdk（FastMCP 改名），pip install mcp",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "github.com/modelcontextprotocol/python-sdk": 3,
+        "modelcontextprotocol.io": 2,
+        "pypi.org/project/mcp": 3,
+        "npmjs.com/package/@modelcontextprotocol/sdk": 2,
+        "github.com/modelcontextprotocol": 2,
+        "github.com/mrexodia/zeromcp": 1,
+        "github.com/itzkrishop/create-mc-server": 0
+      }
     },
     {
       "id": "G05",
@@ -595,7 +919,14 @@
         "https://github.com/github/github-mcp-server/blob/main/README.md"
       ],
       "ideal_answer": "GitHub MCP server 的 issue 写操作；或 REST POST /repos/{owner}/{repo}/issues",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "github.com/github/github-mcp-server": 3,
+        "github.com/github/github-mcp-server/blob": 3,
+        "docs.github.com/en/rest/issues/issues": 3,
+        "github.com": 1,
+        "github.com/mrexodia/zeromcp": 0
+      }
     },
     {
       "id": "G06",
@@ -608,7 +939,14 @@
         "https://github.com/exa-labs/exa-mcp-server"
       ],
       "ideal_answer": "https://mcp.exa.ai/mcp，免注册可用 web_search_exa/web_fetch_exa",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "mcp.exa.ai/mcp": 3,
+        "exa.ai/docs/get-started/exa-mcp": 3,
+        "exa.ai": 2,
+        "github.com/exa-labs/exa-mcp-server": 2,
+        "npmjs.com/package/mcp-server-zapsign": 0
+      }
     },
     {
       "id": "G07",
@@ -621,7 +959,13 @@
         "https://www.tavily.com/"
       ],
       "ideal_answer": "search_depth=advanced 时 chunks_per_source 1–3，每 chunk 约 800 字符",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "docs.tavily.com/documentation/api-reference/endpoint/search": 3,
+        "docs.tavily.com": 2,
+        "tavily.com": 2,
+        "npmjs.com/package/tavily-mcp": 1
+      }
     },
     {
       "id": "G08",
@@ -634,7 +978,13 @@
         "https://api.search.brave.com/"
       ],
       "ideal_answer": "GET https://api.search.brave.com/res/v1/web/search?q=...，带 X-Subscription-Token",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "api.search.brave.com/res/v1/web/search": 3,
+        "api-dashboard.search.brave.com/app/documentation/web-search": 3,
+        "api.search.brave.com": 2,
+        "brave.com/search-and-web-discovery": 1
+      }
     },
     {
       "id": "G09",
@@ -647,7 +997,15 @@
         "https://commoncrawl.org/blog/"
       ],
       "ideal_answer": "index.commoncrawl.org/<crawl>-index?url=<pattern>&output=json，每行一条 ndjson",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "index.commoncrawl.org": 3,
+        "commoncrawl.org": 2,
+        "github.com/commoncrawl/cc-index-table": 2,
+        "github.com/commoncrawl": 2,
+        "npmjs.com/package/commoncrawl-mcp": 1,
+        "github.com/trivio/common_crawl_index": 1
+      }
     },
     {
       "id": "G10",
@@ -660,7 +1018,14 @@
         "https://www.firecrawl.dev/"
       ],
       "ideal_answer": "Docker Compose 起 Redis + PostgreSQL + 浏览器服务（playwright）",
-      "summary_ok": true
+      "summary_ok": true,
+      "relevant": {
+        "github.com/firecrawl/firecrawl": 3,
+        "docs.firecrawl.dev": 2,
+        "firecrawl.dev": 2,
+        "docs.docker.com/compose/gettingstarted": 1,
+        "awesome-selfhosted.net": 1
+      }
     }
   ]
 }

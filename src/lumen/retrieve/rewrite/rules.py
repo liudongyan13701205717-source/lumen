@@ -179,16 +179,24 @@ class RuleRewriter:
         return " ".join(out)
 
     def _extract_entities(self, q: str) -> list[str]:
-        """技术实体：代码风格 ID、版本号、全大写缩写、函数调用、域名/路径、以及查询里的独立技术词。"""
+        """技术实体：代码风格 ID、版本号、全大写缩写、函数调用、域名/路径、TitleCase 项目名。"""
         ents: list[str] = []
         for m in _TECH_ID.findall(q):
             ents.append(m)
         for m in _ACRONYM.findall(q):
             ents.append(m)
-        # 独立技术词：查询里出现的、长度 >= 4、非停用词、非中文的英文单词
-        # （asyncio / tokio / docker / postgres 这类纯小写的技术名）
-        for w in re.findall(r"\b[a-z][a-z0-9]{3,}\b", q):
-            if w not in STOPWORDS_EN and w not in ("with", "from", "this", "that", "have", "been", "were", "into", "over", "under", "after", "before", "while", "where", "which", "when"):
+        # TitleCase 项目名：PubMed / OpenAlex / SQLite / GitHub（首字母大写 + 内部有大写，或整个词在映射表里）
+        from lumen.retrieve.nav import ENTITY_SITES
+        for w in re.findall(r"\b[A-Z][a-zA-Z0-9]{2,}\b", q):
+            if w in ENTITY_SITES or (any(c.isupper() for c in w[1:]) and w.lower() not in STOPWORDS_EN):
+                ents.append(w)
+        # 纯小写技术词：只认已知列表（映射表键 + 常见技术名），避免 registry/search 这类普通词混入
+        known = set(ENTITY_SITES) | {"asyncio", "tokio", "docker", "kubernetes", "postgres", "postgresql",
+                                     "sqlite", "redis", "mongodb", "react", "vue", "nextjs", "vite", "django",
+                                     "ansible", "npm", "github", "git", "linux", "windows", "macos",
+                                     "typescript", "javascript", "rust", "golang", "java", "kafka", "nginx"}
+        for w in re.findall(r"\b[a-z][a-z0-9]{2,}\b", q):
+            if w in known:
                 ents.append(w)
         seen, out = set(), []
         for e in ents:
