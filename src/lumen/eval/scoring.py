@@ -62,7 +62,7 @@ def relevance(result_url: str, ideal_urls: list[str], relevant: dict | None = No
     # 2. 精确/前缀匹配 ideal
     for iu in ideal_urls:
         ideal = norm_url(iu)
-        if r == ideal or r.startswith(ideal + "/") or r.startswith(ideal):
+        if r == ideal or r.startswith((ideal + "/", ideal)):
             return 3
     # 3. 官方同站（registered domain 相同）
     rd = registered_domain(host(r))
@@ -81,13 +81,16 @@ def relevance(result_url: str, ideal_urls: list[str], relevant: dict | None = No
 
 
 def ndcg_at_k(results: list[str], ideal: list[str], k: int = 10, relevant: dict | None = None) -> float:
-    """标准 nDCG@k（binary/graded 均可）。IDCG = 把所有可能的 grade 按降序填满前 k 位。"""
+    """标准 nDCG@k（分级增益）。IDCG = 理想排序的增益：
+    所有 grade ≥ 2 的标注 + ideal URL（grade 3），按增益降序填满前 k 位。
+    grade 1（生态页，"有则更好"）不进理想排序——它们不是理想答案的组成部分。"""
     gains = [relevance(u, ideal, relevant) for u in results[:k]]
     dcg = sum((2 ** g - 1) / math.log2(i + 2) for i, g in enumerate(gains))
-    # 理想 gain 列表：显式标注里的所有 grade + ideal URL 的 3，降序取 k 个
-    ideal_gains = sorted({3} | ({int(g) for g in relevant.values()} if relevant else set()), reverse=True)
-    idcg = sum((2 ** g - 1) / math.log2(i + 2) for i, g in enumerate((ideal_gains * k)[:k]))
-    return dcg / idcg if idcg > 0 else 0.0
+    ideal_gains = sorted({3} | ({int(g) for g in relevant.values() if int(g) >= 2} if relevant else set()), reverse=True)
+    ideal_gains = (ideal_gains + [0] * k)[:k]  # 每篇相关文档只出现一次，其余位置补 0
+    idcg = sum((2 ** g - 1) / math.log2(i + 2) for i, g in enumerate(ideal_gains))
+    # 域名匹配可产生多于理想数的 grade-2 结果（同站无限页），DCG 可能超 IDCG → 钳到 1
+    return min(1.0, dcg / idcg) if idcg > 0 else 0.0
 
 
 def mrr(results: list[str], ideal: list[str], k: int = 10, relevant: dict | None = None, min_grade: int = 2) -> float:

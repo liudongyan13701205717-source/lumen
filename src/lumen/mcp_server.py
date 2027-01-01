@@ -21,7 +21,6 @@ import asyncio
 import json
 import os
 import sys
-import time
 from typing import Any
 
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
@@ -111,6 +110,7 @@ async def _search(args: dict[str, Any]) -> dict[str, Any]:
 
 async def _fetch(args: dict[str, Any]) -> dict[str, Any]:
     import httpx
+
     from lumen.pipeline import _strip_html, _tokenize, bm25_prune
     url = str(args.get("url", "")).strip()
     if not url.startswith(("http://", "https://")):
@@ -132,14 +132,15 @@ async def _fetch(args: dict[str, Any]) -> dict[str, Any]:
 
 
 async def _shards(args: dict[str, Any]) -> dict[str, Any]:
-    from pathlib import Path
-    from lumen.index.site_index import DEFAULT_INDEX_DIR, SITES, ShardMeta, cmd_build
+
+    from lumen.index.site_index import DEFAULT_INDEX_DIR, SITES, cmd_build
     action = args.get("action", "list")
     if action == "build":
         site = str(args.get("site", "")).strip()
         if site not in SITES:
             return {"error": f"unknown site '{site}'", "known": list(SITES)}
-        import io, contextlib
+        import contextlib
+        import io
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             await cmd_build(site, DEFAULT_INDEX_DIR, max_pages=int(args.get("max_pages", 1000) or 1000))
@@ -180,7 +181,7 @@ async def _serve_mcp_sdk() -> None:
     """优先：官方 mcp SDK（FastMCP）。"""
     from mcp.server import Server
     from mcp.server.stdio import stdio_server
-    from mcp.types import Tool, TextContent, CallToolResult, ListToolsResult
+    from mcp.types import ListToolsResult, TextContent, Tool
 
     app = Server("lumen")
 
@@ -261,7 +262,6 @@ def main() -> None:
             sys.stdin.reconfigure(encoding="utf-8")
         except Exception:  # noqa: BLE001
             pass
-    t0 = time.perf_counter()
     try:
         import mcp  # noqa: F401
         asyncio.run(_serve_mcp_sdk())

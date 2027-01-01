@@ -9,19 +9,14 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
-import math
 import os
-import re
-import subprocess
 import sys
 import time
 from pathlib import Path
-from urllib.parse import unquote
 
 HERE = Path(__file__).resolve().parent
 
-from lumen.eval.scoring import mrr, ndcg_at_k, recall_at_k  # noqa: E402
-
+from lumen.eval.scoring import mrr, ndcg_at_k, recall_at_k
 
 # ---------------- Bing 基线 ----------------
 

@@ -12,15 +12,13 @@ from dataclasses import dataclass, field
 
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 
-import httpx  # noqa: E402
-import numpy as np  # noqa: E402
+import httpx
+import numpy as np
 
-from lumen.index.ephemeral import Doc, EphemeralIndex  # noqa: E402
-from lumen.memory import enabled as memory_enabled  # noqa: E402
-from lumen.index.ephemeral import Doc, EphemeralIndex  # noqa: E402
-from lumen.memory import enabled as memory_enabled  # noqa: E402
-from lumen.retrieve.rewrite.rules import RuleRewriter, classify_intent  # noqa: E402
-from lumen.retrieve.sources import Candidate, recall  # noqa: E402
+from lumen.index.ephemeral import Doc, EphemeralIndex
+from lumen.memory import enabled as memory_enabled
+from lumen.retrieve.rewrite.rules import RuleRewriter, classify_intent
+from lumen.retrieve.sources import Candidate, recall
 
 USER_AGENT = "lumen/0.1 (open-source agent search)"
 _shard_searcher = None  # 进程级缓存，MCP 常驻时只加载一次
@@ -49,9 +47,9 @@ _TAG_WEIGHT = {"h1": 5.0, "h2": 4.0, "h3": 4.0, "title": 4.0, "strong": 2.0, "b"
 
 def _strip_html(html: str) -> str:
     """粗暴但够用的 HTML → 文本：去 script/style，块级标签换行，去标签，压空白。"""
-    html = re.sub(r"<(script|style|noscript|svg|header|footer|nav)[\s\S]*?</\1>", " ", html, flags=re.I)
-    title = (re.search(r"<title[^>]*>([\s\S]*?)</title>", html, re.I) or [None, ""])[1]
-    text = re.sub(r"<(br|/p|/div|/li|/h[1-6]|/tr)[^>]*>", "\n", html, flags=re.I)
+    html = re.sub(r"<(script|style|noscript|svg|header|footer|nav)[\s\S]*?</\1>", " ", html, flags=re.IGNORECASE)
+    title = (re.search(r"<title[^>]*>([\s\S]*?)</title>", html, re.IGNORECASE) or [None, ""])[1]
+    text = re.sub(r"<(br|/p|/div|/li|/h[1-6]|/tr)[^>]*>", "\n", html, flags=re.IGNORECASE)
     text = re.sub(r"<[^>]+>", " ", text)
     text = re.sub(r"&[a-z#0-9]+;", " ", text)
     text = re.sub(r"[ \t\r\f\v]+", " ", text)
@@ -154,7 +152,6 @@ class PipelineResult:
 
 
 async def run_pipeline(query: str, *, top_k: int = 10, max_fetch: int = 30, verbose: bool = True) -> PipelineResult:
-    import asyncio
 
     global _shard_searcher, _memory, _embedder
     t0 = time.perf_counter()
@@ -322,7 +319,7 @@ async def run_pipeline(query: str, *, top_k: int = 10, max_fetch: int = 30, verb
         try:
             q2 = rewrites[1] if len(rewrites) > 1 else query
             from lumen.retrieve.sources import CrossrefSource, GdeltSource, GitHubSource, HackerNewsSource, NpmSource
-            c2, d2 = await recall(query, [q2, rewrites[2] if len(rewrites) > 2 else query], sources, intent=intent,
+            c2, _d2 = await recall(query, [q2, rewrites[2] if len(rewrites) > 2 else query], sources, intent=intent,
                                   per_source=6, deadline_s=2.5, min_sources=1)
             seen_urls = {c.url.split("#")[0] for c in cands}
             new = [c for c in c2 if c.url.split("#")[0] not in seen_urls][:12]

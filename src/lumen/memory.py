@@ -14,7 +14,6 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import tempfile
 import time
 from pathlib import Path
 
@@ -66,10 +65,10 @@ class QueryMemory:
 
     def _save(self) -> None:
         try:
-            tmp = tempfile.NamedTemporaryFile("w", delete=False, dir=self._dir, suffix=".tmp", encoding="utf-8")
-            json.dump({"entries": self._entries}, tmp, ensure_ascii=False)
-            tmp.close()
-            os.replace(tmp.name, self._file)  # 原子写
+            tmp_path = self._dir / f".tmp-{os.getpid()}-{int(time.time() * 1000)}"
+            with open(tmp_path, "w", encoding="utf-8") as tmp:
+                json.dump({"entries": self._entries}, tmp, ensure_ascii=False)
+            os.replace(tmp_path, self._file)  # 原子写
             if self._vectors is not None and len(self._entries) == self._vectors.shape[0]:
                 np.save(self._vec_file, self._vectors)
         except Exception:  # noqa: BLE001
@@ -112,23 +111,22 @@ class QueryMemory:
         if not enabled() or len(results) < 3:
             return  # 只缓存成功查询（设计：失败/空结果不入缓存）
         k = self.exact_key(q)
-        now = time.time()
-        # 同查询覆盖
-        self._entries = [e for e in self._entries if e.get("key") != k]
-        entry = {"key": k, "q": q, "qnorm": _norm_query(q), "intent": intent or "", "ts": now, "results": results}
-        self._entries.append(entry)
         v = qvec / (np.linalg.norm(qvec) or 1)
-        # 同 key 覆盖：先删旧条目和对应向量行，保持对齐
+
+        # 同 key 覆盖：先删旧条目及其向量行，保持条目↔向量逐行对齐
         idx = next((i for i, e in enumerate(self._entries) if e.get("key") == k), None)
         if idx is not None:
             del self._entries[idx]
             if self._vectors is not None and self._vectors.shape[0] == len(self._entries) + 1:
                 self._vectors = np.delete(self._vectors, idx, axis=0)
-        self._entries.append(entry)
+
+        # 追加新条目 + 向量；向量文件与条目数错位时重建（只保新向量）
+        self._entries.append({"key": k, "q": q, "qnorm": _norm_query(q), "intent": intent or "", "ts": time.time(), "results": results})
         if self._vectors is None or self._vectors.shape[0] != len(self._entries) - 1:
-            self._vectors = v.reshape(1, -1)  # 错位（载入失败/历史损坏）→ 重建，只有新向量
+            self._vectors = v.reshape(1, -1)
         else:
             self._vectors = np.vstack([self._vectors, v.reshape(1, -1)])
+
         # LRU 驱逐
         while len(self._entries) > MAX_ENTRIES:
             self._entries.pop(0)

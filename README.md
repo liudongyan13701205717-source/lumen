@@ -2,6 +2,11 @@
 
 **Open-source web search for AI agents. No API key. No server. Runs on CPU.**
 
+[![CI](https://github.com/liudongyan13701205717-source/lumen/actions/workflows/ci.yml/badge.svg)](https://github.com/liudongyan13701205717-source/lumen/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
+[![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-261230.svg)](https://github.com/astral-sh/ruff)
+
 Lumen is an MCP server that lets Claude, Cursor, opencode, or any MCP client search the web with a full natural-language sentence — Chinese or English — and get back ranked results with query-relevant excerpts.
 
 It is built to replace keyword-only search tools that choke on sentences (e.g. Bing RSS, which effectively matches only the first word).
@@ -123,6 +128,14 @@ Quality: bge-small-en ranks the right English doc for a Chinese query at MRR 0.9
 
 Design doc: `docs/superpowers/specs/2026-12-31-lumen-agent-search-engine-design.md` (in the parent repo).
 Measured numbers: `docs/p0-baseline.md`.
+
+## Community
+
+- [Contributing](CONTRIBUTING.md) — setup, tests, adding doc shards, PR conventions
+- [Changelog](CHANGELOG.md) — what changed in each version, with measured numbers
+- [Code of Conduct](CODE_OF_CONDUCT.md) — Contributor Covenant 2.1
+- [Security policy](SECURITY.md) — how to report, and known design boundaries
+- [Discussions](https://github.com/liudongyan13701205717-source/lumen/discussions) — "why does query X return Y"
 
 ## License
 

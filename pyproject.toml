@@ -48,3 +48,13 @@ packages = ["src/lumen"]
 [tool.ruff]
 line-length = 120
 target-version = "py311"
+
+[tool.ruff.lint]
+# S110: 故意的 try-except-pass（可选 reconfigure、缓存容错）
+# RUF012: dataclass/Pydantic 风格的类属性，此处无可变类默认问题
+ignore = ["S110", "RUF012"]
+
+[tool.pytest.ini_options]
+markers = [
+  "integration: needs network and/or models (deselected in CI with -m 'not integration')",
+]

@@ -13,8 +13,6 @@
 """
 from __future__ import annotations
 
-import asyncio
-
 import httpx
 
 from lumen.retrieve.sources import USER_AGENT, Candidate

@@ -1,4 +1,4 @@
 """Lumen 临时索引包。"""
-from .ephemeral import Doc, EphemeralIndex, RRF_K
+from .ephemeral import RRF_K, Doc, EphemeralIndex
 
-__all__ = ["Doc", "EphemeralIndex", "RRF_K"]
+__all__ = ["RRF_K", "Doc", "EphemeralIndex"]

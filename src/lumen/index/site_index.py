@@ -24,9 +24,9 @@ from pathlib import Path
 
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 
-import httpx  # noqa: E402
-import numpy as np  # noqa: E402
-import tantivy  # noqa: E402
+import httpx
+import numpy as np
+import tantivy
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_INDEX_DIR = Path(os.environ.get("LUMEN_DATA_DIR", HERE.parent.parent.parent.parent / "data")) / "site_index"
@@ -87,7 +87,7 @@ class ShardMeta:
 # ---------------- URL 发现 ----------------
 
 def _normalize(base: str, href: str) -> str:
-    from urllib.parse import urljoin, urldefrag
+    from urllib.parse import urldefrag, urljoin
     u, _ = urldefrag(urljoin(base, href))
     return u
 
@@ -127,17 +127,17 @@ async def discover_sitemap(client: httpx.AsyncClient, url: str, *, limit: int = 
 # ---------------- 抓取 ----------------
 
 def _strip_html(html: str) -> tuple[str, str]:
-    html = re.sub(r"<(script|style|noscript|svg|header|footer|nav|aside)[\s\S]*?</\1>", " ", html, flags=re.I)
-    m = re.search(r"<title[^>]*>([\s\S]*?)</title>", html, re.I)
+    html = re.sub(r"<(script|style|noscript|svg|header|footer|nav|aside)[\s\S]*?</\1>", " ", html, flags=re.IGNORECASE)
+    m = re.search(r"<title[^>]*>([\s\S]*?)</title>", html, re.IGNORECASE)
     title = re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
     # 取 <main> 或 <article> 优先
     body = html
     for tag in ("main", "article"):
-        mm = re.search(rf"<{tag}[^>]*>([\s\S]*?)</{tag}>", html, re.I)
+        mm = re.search(rf"<{tag}[^>]*>([\s\S]*?)</{tag}>", html, re.IGNORECASE)
         if mm and len(mm.group(1)) > 1000:
             body = mm.group(1)
             break
-    body = re.sub(r"<(br|/p|/div|/li|/h[1-6]|/tr|/pre)[^>]*>", "\n", body, flags=re.I)
+    body = re.sub(r"<(br|/p|/div|/li|/h[1-6]|/tr|/pre)[^>]*>", "\n", body, flags=re.IGNORECASE)
     body = re.sub(r"<[^>]+>", " ", body)
     body = re.sub(r"&[a-z#0-9]+;", " ", body)
     body = re.sub(r"[ \t]+", " ", body)

@@ -44,7 +44,7 @@ STOPWORDS_ZH = {
     "如何", "怎样", "可以", "需要", "求", "请问", "一下", "这个", "那个", "它", "他", "她",
     "等", "任务", "时", "候", "显示", "包括", "之前", "版本", "没", "走", "收不到", "不让",
     "要", "会", "能", "和", "与", "及", "或", "但", "还", "又", "都", "也", "就", "才", "再",
-    "对", "从", "到", "向", "给", "让", "被", "把", "将", "比", "为", "以", "于",
+    "对", "从", "到", "向", "给", "让", "被", "将", "比", "为", "以", "于",
 }
 STOPWORDS_EN = {"the", "a", "an", "i", "my", "me", "how", "do", "to", "in", "on", "with", "for", "of",
                 "and", "or", "is", "are", "was", "were", "what", "which", "why", "when", "where",
@@ -95,7 +95,7 @@ def classify_intent(query: str) -> tuple[str, float]:
     for intent, pats in _INTENT_PATTERNS.items():
         s = 0
         for p in pats:
-            if re.search(p, q, re.I):
+            if re.search(p, q, re.IGNORECASE):
                 s += 1
         scores[intent] = s
     best = max(scores, key=scores.get)
@@ -180,11 +180,7 @@ class RuleRewriter:
 
     def _extract_entities(self, q: str) -> list[str]:
         """技术实体：代码风格 ID、版本号、全大写缩写、函数调用、域名/路径、TitleCase 项目名。"""
-        ents: list[str] = []
-        for m in _TECH_ID.findall(q):
-            ents.append(m)
-        for m in _ACRONYM.findall(q):
-            ents.append(m)
+        ents: list[str] = [m for m in _TECH_ID.findall(q)] + [m for m in _ACRONYM.findall(q)]
         # TitleCase 项目名：PubMed / OpenAlex / SQLite / GitHub / Rust / Exa
         # （TitleCase 且内部有大写，或其小写形式在映射表/已知技术词表里）
         from lumen.retrieve.nav import ENTITY_SITES

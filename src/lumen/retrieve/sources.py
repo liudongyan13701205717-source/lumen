@@ -8,7 +8,7 @@ from __future__ import annotations
 import asyncio
 import time
 from dataclasses import dataclass, field
-from typing import Awaitable, Callable, Protocol
+from typing import Protocol
 
 import httpx
 
@@ -262,7 +262,9 @@ async def recall(
         remaining = deadline_s - (loop.time() - t_start)
         if remaining <= 0:
             break
-        done, pending = await asyncio.wait(pending, timeout=remaining, return_when=asyncio.FIRST_COMPLETED)
+        done_set, pending = await asyncio.wait(pending, timeout=remaining, return_when=asyncio.FIRST_COMPLETED)
+        for t in done_set:
+            diag["n_completed"] = diag.get("n_completed", 0) + 1
     for t in pending:
         t.cancel()
     if pending:
@@ -270,4 +272,5 @@ async def recall(
 
     fused = rrf_fuse(results)
     diag["n_pending_cancelled"] = len(pending)
+    diag.pop("n_completed", None)  # 仅内部计数，不外泄
     return fused, diag
