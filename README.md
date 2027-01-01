@@ -119,7 +119,7 @@ Quality: bge-small-en ranks the right English doc for a Chinese query at MRR 0.9
 
 ## Project status
 
-**Alpha.** P2 done: graded-relevance eval (50 queries, manually annotated), official-site knowledge panel (40+ curated entities), GDELT news source (auto-circuit-breaks when unreachable), 7 doc shards. **Under strict graded nDCG@10, Lumen now beats Bing overall (0.240 vs 0.229): academic +0.12, agent +0.07, entity +0.06, tech +0.04. Only news lags (-0.24) while GDELT is network-blocked — it auto-recovers.
+**Alpha.** P3 done: graded eval, official-site panel, 7 doc shards, query memory (exact + semantic cache: repeat queries return in ~0 ms), GDELT news source. **Eval (50 queries, strict graded nDCG@10): Lumen 0.242 ties Bing 0.242 overall, MRR 0.573 vs 0.491; academic/agent/entity/tech all ahead; only news lags while GDELT is network-blocked (auto-recovers).**
 
 Design doc: `docs/superpowers/specs/2026-12-31-lumen-agent-search-engine-design.md` (in the parent repo).
 Measured numbers: `docs/p0-baseline.md`.
