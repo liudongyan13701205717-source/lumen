@@ -85,17 +85,16 @@ async def _search(args: dict[str, Any]) -> dict[str, Any]:
     if not q:
         return {"error": "query is empty"}
     limit = int(args.get("limit", 8) or 8)
-    intent = args.get("intent", "auto")
     res = await run_pipeline(q, top_k=limit, verbose=False)
-    intent_hint = None if intent == "auto" else intent
-    if intent_hint:
-        res = await run_pipeline(q, top_k=limit, verbose=False)  # pipeline 自带分类；hint 留给 P1
+    # intent hint（P1 待实现：pipeline 内部用规则自动分类；显式 hint 留作强制路由）
     out = {
         "query": q,
         "rewrites": res.rewrites,
         "timing_ms": {k: round(v) for k, v in res.timing.items()},
         "sources_ok": res.diag.get("sources_ok", []),
         "shard_hits": res.diag.get("shard_hits", 0),
+        "cache_hit": res.diag.get("cache_hit"),
+        "research": res.diag.get("research"),
         "results": [
             {
                 "rank": i + 1,

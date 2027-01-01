@@ -10,6 +10,7 @@ import argparse
 import asyncio
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -85,14 +86,41 @@ async def main() -> None:
         "lumen": {"ndcg10": avg("lumen_ndcg10"), "mrr": avg("lumen_mrr"), "recall10": avg("lumen_recall10"), "p50_ms": sorted(r["lumen_total_ms"] for r in rows)[len(rows) // 2]},
         "bing": {"ndcg10": avg("bing_ndcg10"), "mrr": avg("bing_mrr"), "recall10": avg("bing_recall10")},
     }
+    # 先落盘再打印——打印管道（GBK/挂起）不能挡住结果保存
+    # default=float：numpy 标量（np.float32/64）自动转 Python float，否则 dumps 抛 TypeError
+    out_path = Path(args.out)
+    out_path.write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=2, default=float), encoding="utf-8")
     print("\n" + "=" * 60)
     print(f"{'':<8}{'nDCG@10':>10}{'MRR':>8}{'Recall@10':>11}{'p50 ms':>9}")
     print(f"{'Lumen':<8}{summary['lumen']['ndcg10']:>10.3f}{summary['lumen']['mrr']:>8.3f}{summary['lumen']['recall10']:>11.3f}{summary['lumen']['p50_ms']:>9}")
     if not args.no_bing:
         print(f"{'Bing':<8}{summary['bing']['ndcg10']:>10.3f}{summary['bing']['mrr']:>8.3f}{summary['bing']['recall10']:>11.3f}")
-    Path(args.out).write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\nsaved → {args.out}")
+
+    from collections import defaultdict
+    bycat = defaultdict(lambda: [0.0, 0.0, 0])
+    for r in rows:
+        bycat[r["category"]][0] += r["lumen_ndcg10"]
+        bycat[r["category"]][1] += r["bing_ndcg10"]
+        bycat[r["category"]][2] += 1
+    print("\nby category (nDCG@10):")
+    for c, (l, b, n) in sorted(bycat.items()):
+        mark = "win " if l > b else "lose"
+        print(f"  [{mark}] {c:<10} Lumen {l / n:.3f}  Bing {b / n:.3f}  (n={n})")
+    trig = sum(1 for r in rows if r.get("lumen_diag", {}).get("research"))
+    if trig:
+        print(f"\nresearch loop: fired {trig}/{len(rows)}")
+    print(f"saved → {args.out}")
+    # 评测是批处理 CLI：ONNX/jieba 的非守护线程偶发在解释器收尾时挂起（实测 n=50 挂、n=2 不挂），
+    # 文件已落盘，直接硬退出，不等 atexit。
+    sys.stdout.flush()
+    os._exit(0)
 
 
 if __name__ == "__main__":
+    import sys as _sys
+    try:
+        _sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        _sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:  # noqa: BLE001
+        pass
     asyncio.run(main())

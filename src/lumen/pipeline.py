@@ -259,56 +259,89 @@ async def run_pipeline(query: str, *, top_k: int = 10, max_fetch: int = 30, verb
     if verbose:
         print(f"[fetch {timing['fetch_ms']:.0f}ms] fetched {n_fetched}/{min(len(cands), max_fetch)} pages")
 
-    # ④ 临时索引：Tantivy BM25 + bge-small 向量 → RRF
+    # ④ 临时索引：Tantivy BM25 + bge-small 向量 → RRF（封装成 _rank，研究循环复用）
     t3 = time.perf_counter()
-    docs = [Doc(url=c.url, title=c.title, text=c.text or c.snippet) for c in cands]
-    idx = EphemeralIndex()
-    idx.build(docs)
-    bm = idx.bm25(rewrites[0] if rewrites else query, k=30)
-
     emb = _embedder or Embedder()
-    qv = emb.embed([query])[0]
-    texts = [f"{d.title} {d.text}" for d in docs]
-    dvs = emb.embed(texts) if texts else []
-    for d, v in zip(docs, dvs):
-        d.vector = v
-    vc = idx.vector(qv, k=30)
-    fused = idx.fuse(bm, vc)
+    qv = np.asarray(emb.embed([query])[0], dtype=np.float32)
 
-    # 权威度加成（设计 §4.3.4 的 γ·authority，v0 两条规则）：
-    #   - nav:official（策展映射）+0.35，但只给"查询主体"：
-    #     多个实体命中映射时，只加成在查询文本中**最早出现**的那个
-    #     （"firecrawl self host docker compose" 里 firecrawl 是主体，docker 只是环境）
-    #   - nav:homepage（GitHub homepage）+0.25，实体出现在域名里
-    def _authority_boost(c: Candidate, url_lower: str) -> float:
-        if c.source == "nav:official":
-            from lumen.retrieve.nav import ENTITY_SITES
-            ents = [e for e in (rs[0].entities if rs else []) if e.lower() in ENTITY_SITES]
-            if ents:
-                # 主体 = 查询文本中最早出现的命中实体
-                subject = min(ents, key=lambda e: query.lower().find(e.lower()) if query.lower().find(e.lower()) >= 0 else 10**9)
-                mapped = ENTITY_SITES[subject.lower()][0]
-                m = _reg_domain(mapped)
-                if m and (_reg_domain(url_lower) == m or _reg_domain(url_lower).endswith(m) or m.endswith(_reg_domain(url_lower))):
-                    return 0.35
+    def _rank(pool: list[Candidate]) -> tuple[list[tuple[int, float]], list[Candidate], float]:
+        """对候选池建临时索引、双路融合、权威度加成。返回 (排序后的 (下标,分), 池, top5 平均余弦)。"""
+        docs = [Doc(url=c.url, title=c.title, text=c.text or c.snippet) for c in pool]
+        idx = EphemeralIndex()
+        idx.build(docs)
+        bm = idx.bm25(rewrites[0] if rewrites else query, k=30)
+        texts = [f"{d.title} {d.text}" for d in docs]
+        dvs = emb.embed(texts) if texts else []
+        for d, v in zip(docs, dvs):
+            d.vector = v
+        vc = idx.vector(qv, k=30)
+        fused = idx.fuse(bm, vc)
+        vec_by_idx = dict(vc)
+
+        def _authority_boost(c: Candidate, url_lower: str) -> float:
+            if c.source == "nav:official":
+                from lumen.retrieve.nav import ENTITY_SITES
+                ents = [e for e in (rs[0].entities if rs else []) if e.lower() in ENTITY_SITES]
+                if ents:
+                    # 主体 = 查询文本中最早出现的命中实体
+                    subject = min(ents, key=lambda e: query.lower().find(e.lower()) if query.lower().find(e.lower()) >= 0 else 10**9)
+                    mapped = ENTITY_SITES[subject.lower()][0]
+                    m = _reg_domain(mapped)
+                    if m and (_reg_domain(url_lower) == m or _reg_domain(url_lower).endswith(m) or m.endswith(_reg_domain(url_lower))):
+                        return 0.35
+                return 0.0
+            if c.source == "nav:homepage":
+                host = url_lower.split("/")[2] if "//" in url_lower else ""
+                for e in (rs[0].entities if rs else []):
+                    el = e.lower()
+                    if len(el) >= 4 and el in host:
+                        return 0.25
             return 0.0
-        if c.source == "nav:homepage":
-            host = url_lower.split("/")[2] if "//" in url_lower else ""
-            for e in (rs[0].entities if rs else []):
-                el = e.lower()
-                if len(el) >= 4 and el in host:
-                    return 0.25
-        return 0.0
 
-    boosted: list[tuple[int, float]] = []
-    for i, s in fused:
-        c = cands[i]
-        boosted.append((i, s + _authority_boost(c, c.url.lower())))
+        boosted = [(i, s + _authority_boost(pool[i], pool[i].url.lower())) for i, s in fused]
+        boosted.sort(key=lambda x: -x[1])
+        top5_cos = [vec_by_idx.get(i, 0.0) for i, _ in boosted[:5]]
+        avg_cos = sum(top5_cos) / len(top5_cos) if top5_cos else 0.0
+        return boosted, pool, avg_cos
 
+    boosted, pool, avg_cos = _rank(cands)
     timing["index_rerank_ms"] = (time.perf_counter() - t3) * 1000
 
-    boosted.sort(key=lambda x: -x[1])
-    results = [cands[i] for i, _ in boosted[:top_k]]
+    # ④b 迭代研究循环（设计 §4.3.5）：首轮质量差时，用备选改写再召回一轮
+    # 触发（任一）：结果 < 5 条；top-5 平均余弦 < 0.55（相关 0.75+/无关 0.4，实验 2f）；
+    #              来源单一；**查询实体在 top-5 的标题+正文里全部缺席**（如查 Rust 却全是 TS 结果）
+    # 预算：1 轮、deadline 2.5s；采纳条件：合并重排后质量 ≥ 首轮
+    # 主体实体（entities[0] = 最独特的那个）缺席于 top-5 → 触发
+    # （"查 Rust 却全是 TS 结果"；通用词 async 在场不算数）
+    _lead = (rs[0].entities[0].lower() if rs and rs[0].entities else "")
+    ents_missing = bool(_lead) and len(_lead) >= 3 and not any(
+        _lead in (pool[i].title + " " + (pool[i].text or pool[i].snippet)).lower()
+        for i, _ in boosted[:5])
+    if len(boosted) < 5 or avg_cos < 0.55 or len({pool[i].source for i, _ in boosted[:5]}) <= 1 or ents_missing:
+        t_r = time.perf_counter()
+        try:
+            q2 = rewrites[1] if len(rewrites) > 1 else query
+            from lumen.retrieve.sources import CrossrefSource, GdeltSource, GitHubSource, HackerNewsSource, NpmSource
+            c2, d2 = await recall(query, [q2, rewrites[2] if len(rewrites) > 2 else query], sources, intent=intent,
+                                  per_source=6, deadline_s=2.5, min_sources=1)
+            seen_urls = {c.url.split("#")[0] for c in cands}
+            new = [c for c in c2 if c.url.split("#")[0] not in seen_urls][:12]
+            if verbose:
+                print(f"[research] trigger(avg_cos={avg_cos:.2f}, n={len(boosted)}) → round2: +{len(new)} new candidates")
+            if new:
+                query_terms2 = list(query_terms)
+                new = await fetch_and_prune(new, query_terms2, max_fetch=10, timeout_s=2.0)
+                merged = cands + new
+                boosted2, pool2, avg2 = _rank(merged)
+                if avg2 >= avg_cos or len(boosted2) > len(boosted) * 2:
+                    boosted, pool, avg_cos = boosted2, pool2, avg2
+                    diag["research_adopted"] = True
+                diag["research"] = {"trigger_avg_cos": float(avg_cos), "new": len(new), "round2_ms": round((time.perf_counter() - t_r) * 1000)}
+        except Exception as e:  # noqa: BLE001
+            diag["research_error"] = f"{type(e).__name__}: {e}"[:80]
+        timing["research_ms"] = (time.perf_counter() - t_r) * 1000
+
+    results = [pool[i] for i, _ in boosted[:top_k]]
     timing["total_ms"] = (time.perf_counter() - t0) * 1000
 
     # ⑦ 存入查询记忆（只存成功查询；qvec 在 ⓪a 已算好）
@@ -322,7 +355,7 @@ async def run_pipeline(query: str, *, top_k: int = 10, max_fetch: int = 30, verb
         pass
 
     if verbose:
-        print(f"[index+rerank {timing['index_rerank_ms']:.0f}ms] bm25={len(bm)} vec={len(vc)} fused={len(fused)}")
+        print(f"[index+rerank {timing['index_rerank_ms']:.0f}ms] fused={len(boosted)} avg_cos={avg_cos:.3f}")
         print(f"[total {timing['total_ms']:.0f}ms]\n")
         for r, c in enumerate(results, 1):
             print(f"{r:>2}. [{c.source}] {c.title[:70]}")

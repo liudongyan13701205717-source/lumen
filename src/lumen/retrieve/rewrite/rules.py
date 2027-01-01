@@ -185,16 +185,17 @@ class RuleRewriter:
             ents.append(m)
         for m in _ACRONYM.findall(q):
             ents.append(m)
-        # TitleCase 项目名：PubMed / OpenAlex / SQLite / GitHub（首字母大写 + 内部有大写，或整个词在映射表里）
+        # TitleCase 项目名：PubMed / OpenAlex / SQLite / GitHub / Rust / Exa
+        # （TitleCase 且内部有大写，或其小写形式在映射表/已知技术词表里）
         from lumen.retrieve.nav import ENTITY_SITES
-        for w in re.findall(r"\b[A-Z][a-zA-Z0-9]{2,}\b", q):
-            if w in ENTITY_SITES or (any(c.isupper() for c in w[1:]) and w.lower() not in STOPWORDS_EN):
-                ents.append(w)
-        # 纯小写技术词：只认已知列表（映射表键 + 常见技术名），避免 registry/search 这类普通词混入
-        known = set(ENTITY_SITES) | {"asyncio", "tokio", "docker", "kubernetes", "postgres", "postgresql",
+        known = set(ENTITY_SITES) | {"asyncio", "tokio", "rust", "docker", "kubernetes", "postgres", "postgresql",
                                      "sqlite", "redis", "mongodb", "react", "vue", "nextjs", "vite", "django",
                                      "ansible", "npm", "github", "git", "linux", "windows", "macos",
-                                     "typescript", "javascript", "rust", "golang", "java", "kafka", "nginx"}
+                                     "typescript", "javascript", "java", "kafka", "nginx", "exa"}
+        for w in re.findall(r"\b[A-Z][a-zA-Z0-9]{2,}\b", q):
+            if w in ENTITY_SITES or w.lower() in known or (any(c.isupper() for c in w[1:]) and w.lower() not in STOPWORDS_EN):
+                ents.append(w)
+        # 纯小写技术词：只认已知列表，避免 registry/search 这类普通词混入
         for w in re.findall(r"\b[a-z][a-z0-9]{2,}\b", q):
             if w in known:
                 ents.append(w)
