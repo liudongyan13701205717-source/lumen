@@ -16,11 +16,30 @@ import httpx  # noqa: E402
 import numpy as np  # noqa: E402
 
 from lumen.index.ephemeral import Doc, EphemeralIndex  # noqa: E402
+from lumen.memory import enabled as memory_enabled  # noqa: E402
+from lumen.index.ephemeral import Doc, EphemeralIndex  # noqa: E402
+from lumen.memory import enabled as memory_enabled  # noqa: E402
 from lumen.retrieve.rewrite.rules import RuleRewriter, classify_intent  # noqa: E402
 from lumen.retrieve.sources import Candidate, recall  # noqa: E402
 
 USER_AGENT = "lumen/0.1 (open-source agent search)"
 _shard_searcher = None  # 进程级缓存，MCP 常驻时只加载一次
+_memory = None          # QueryMemory 单例
+_embedder = None        # Embedder 单例（缓存查询用，与 ④ 共用）
+
+
+def _reg_domain(u: str) -> str:
+    """docs.docker.com → docker.com（评测 scoring.registered_domain 的轻量版）。"""
+    h = (u or "").lower()
+    if "//" in h:
+        h = h.split("//", 1)[1]
+    h = h.split("/")[0].split(":")[0]
+    parts = h.split(".")
+    if len(parts) <= 2:
+        return h
+    if parts[-2] in ("co", "com", "org", "net", "gov", "edu") and parts[-1] in ("uk", "cn", "jp", "au", "br", "in"):
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:])
 
 
 # ---------------- 抓取 + 正文裁剪 ----------------
@@ -137,7 +156,7 @@ class PipelineResult:
 async def run_pipeline(query: str, *, top_k: int = 10, max_fetch: int = 30, verbose: bool = True) -> PipelineResult:
     import asyncio
 
-    global _shard_searcher
+    global _shard_searcher, _memory, _embedder
     t0 = time.perf_counter()
     timing: dict[str, float] = {}
 
@@ -145,6 +164,31 @@ async def run_pipeline(query: str, *, top_k: int = 10, max_fetch: int = 30, verb
     intent, conf = classify_intent(query)
     if verbose:
         print(f"[intent] {intent} (conf={conf:.2f})")
+
+    # ⓪a 查询记忆：C1 精确 → C2 语义（命中则跳过召回/抓取）
+    if memory_enabled():
+        try:
+            from lumen.memory import QueryMemory
+            if _memory is None:
+                _memory = QueryMemory()
+            if _embedder is None:
+                _embedder = Embedder()
+            qvec = np.asarray(_embedder.embed([query])[0], dtype=np.float32)
+            hit = _memory.lookup_exact(query) or _memory.lookup_semantic(qvec, intent)
+            if hit and hit.get("results"):
+                timing["cache"] = 1.0 if hit is not _memory.lookup_exact(query) else 0.0
+                timing["cache_ms"] = (time.perf_counter() - t0) * 1000
+                results = [Candidate(url=r["url"], title=r["title"], snippet=r.get("excerpt", ""),
+                                     source=r.get("source", ""), text=r.get("text", "") or r.get("excerpt", "")) for r in hit["results"][:top_k]]
+                if verbose:
+                    kind = "exact" if timing["cache"] == 0.0 else "semantic"
+                    print(f"[cache {kind} hit {timing['cache_ms']:.0f}ms] {len(results)} results")
+                return PipelineResult(query=query, rewrites=[hit.get("q", query)], results=results, timing=timing,
+                                      diag={"cache_hit": kind})
+        except Exception as e:  # noqa: BLE001
+            if verbose:
+                print(f"[memory error: {type(e).__name__}]")
+        timing["qvec_ms"] = (time.perf_counter() - t0) * 1000
 
     # ① 改写（规则，0.09 ms）
     rs = RuleRewriter().rewrite(query)
@@ -222,7 +266,7 @@ async def run_pipeline(query: str, *, top_k: int = 10, max_fetch: int = 30, verb
     idx.build(docs)
     bm = idx.bm25(rewrites[0] if rewrites else query, k=30)
 
-    emb = Embedder()
+    emb = _embedder or Embedder()
     qv = emb.embed([query])[0]
     texts = [f"{d.title} {d.text}" for d in docs]
     dvs = emb.embed(texts) if texts else []
@@ -231,13 +275,23 @@ async def run_pipeline(query: str, *, top_k: int = 10, max_fetch: int = 30, verb
     vc = idx.vector(qv, k=30)
     fused = idx.fuse(bm, vc)
 
-    # 权威度加成（设计 §4.3.4 的 γ·authority，v0 只保留一条规则）：
-    #   - 导航官网（nav:homepage）：查询实体与其域名强匹配（react.dev ↔ react）→ +0.25
-    #   - 分片命中不加成：shard 过滤已保证只搜相关分片，RRF 分即相关性；
-    #     加 +0.15 会被上下文词误触发（如 "firecrawl self host docker compose" 里 docker 只是环境）
+    # 权威度加成（设计 §4.3.4 的 γ·authority，v0 两条规则）：
+    #   - nav:official（策展映射）+0.35，但只给"查询主体"：
+    #     多个实体命中映射时，只加成在查询文本中**最早出现**的那个
+    #     （"firecrawl self host docker compose" 里 firecrawl 是主体，docker 只是环境）
+    #   - nav:homepage（GitHub homepage）+0.25，实体出现在域名里
     def _authority_boost(c: Candidate, url_lower: str) -> float:
         if c.source == "nav:official":
-            return 0.35  # 策展映射：直接命中（pubmed → NCBI 这类）
+            from lumen.retrieve.nav import ENTITY_SITES
+            ents = [e for e in (rs[0].entities if rs else []) if e.lower() in ENTITY_SITES]
+            if ents:
+                # 主体 = 查询文本中最早出现的命中实体
+                subject = min(ents, key=lambda e: query.lower().find(e.lower()) if query.lower().find(e.lower()) >= 0 else 10**9)
+                mapped = ENTITY_SITES[subject.lower()][0]
+                m = _reg_domain(mapped)
+                if m and (_reg_domain(url_lower) == m or _reg_domain(url_lower).endswith(m) or m.endswith(_reg_domain(url_lower))):
+                    return 0.35
+            return 0.0
         if c.source == "nav:homepage":
             host = url_lower.split("/")[2] if "//" in url_lower else ""
             for e in (rs[0].entities if rs else []):
@@ -256,6 +310,17 @@ async def run_pipeline(query: str, *, top_k: int = 10, max_fetch: int = 30, verb
     boosted.sort(key=lambda x: -x[1])
     results = [cands[i] for i, _ in boosted[:top_k]]
     timing["total_ms"] = (time.perf_counter() - t0) * 1000
+
+    # ⑦ 存入查询记忆（只存成功查询；qvec 在 ⓪a 已算好）
+    try:
+        if memory_enabled() and "qvec_ms" in timing and len(results) >= 3:
+            _memory.store(query, qvec, intent, [
+                {"url": c.url, "title": c.title, "source": c.source,
+                 "excerpt": (c.text or c.snippet or "")[:600], "text": (c.text or "")[:2000]}
+                for c in results])
+    except Exception:  # noqa: BLE001
+        pass
+
     if verbose:
         print(f"[index+rerank {timing['index_rerank_ms']:.0f}ms] bm25={len(bm)} vec={len(vc)} fused={len(fused)}")
         print(f"[total {timing['total_ms']:.0f}ms]\n")
